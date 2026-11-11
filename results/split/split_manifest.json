@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-11-11T19:53:20+00:00",
+  "git_commit_at_creation": null,
+  "protocol": {
+    "seed": 2026,
+    "test_fraction": 0.15,
+    "val_fraction_of_rest": 0.15,
+    "strata": "grade_font x repeat bucket (edges [0, 1, 5, 20])",
+    "order_within_stratum": "sha256(f'{seed}:{salt}:{problem_id}'), salt in {test, val}",
+    "duplicate_rule": "same set of holds ignoring roles and names -> one group; representative = max repeats, then benchmark, then lowest problem_id; group members share the representative's side",
+    "quality_filter": "applied AFTER the split (min repeats threshold), on every side"
+  },
+  "inputs": {
+    "problems_csv_sha256": "224427de245a644b0d40e110f53232d30b68d61aa3aa0a81e28430d9ec92e504",
+    "raw_scrape_sha256": "19c5322b6d0d446ac63d1291268ff4eb800687dec0df4c3bc63404e3080318ec"
+  },
+  "counts": {
+    "problems_valid": 30620,
+    "representatives": 30507,
+    "removed_duplicates": 113,
+    "removed_exact_duplicates": 67,
+    "duplicate_groups": 105,
+    "duplicate_groups_with_grade_disagreement": 26,
+    "per_side": {
+      "train": 22042,
+      "val": 3889,
+      "test": 4576
+    },
+    "per_grade_and_side": {
+      "6B+": {
+        "train": 7296,
+        "val": 1287,
+        "test": 1514
+      },
+      "6C": {
+        "train": 2762,
+        "val": 487,
+        "test": 574
+      },
+      "6C+": {
+        "train": 3329,
+        "val": 587,
+        "test": 691
+      },
+      "7A": {
+        "train": 2912,
+        "val": 514,
+        "test": 605
+      },
+      "7A+": {
+        "train": 2207,
+        "val": 390,
+        "test": 458
+      },
+      "7B": {
+        "train": 1116,
+        "val": 197,
+        "test": 232
+      },
+      "7B+": {
+        "train": 1170,
+        "val": 207,
+        "test": 243
+      },
+      "7C": {
+        "train": 761,
+        "val": 135,
+        "test": 159
+      },
+      "7C+": {
+        "train": 282,
+        "val": 49,
+        "test": 58
+      },
+      "8A": {
+        "train": 130,
+        "val": 24,
+        "test": 27
+      },
+      "8A+": {
+        "train": 37,
+        "val": 6,
+        "test": 8
+      },
+      "8B": {
+        "train": 22,
+        "val": 3,
+        "test": 4
+      },
+      "8B+": {
+        "train": 18,
+        "val": 3,
+        "test": 3
+      }
+    }
+  },
+  "sha256": {
+    "train": "529e98b134d754d5bbf9321d392c9c46c2df1ad6388e310f9ea98d1f444b2082",
+    "val": "660d242ed527e3bcca1b09aa2d19e133b38de60571df386bb53811a7a359a071",
+    "test": "8ce253f7563569ded815ba0489d426f695b694710ec84b41e49e18a19bd007e3"
+  }
+}

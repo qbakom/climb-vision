@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data: raw and processed route data are downloaded by the pipeline and never committed
+# (see data/README.md for the licence situation).
+data/raw/
+data/processed/
+data/cache/
+
+# Local scratch
+*.log
+.DS_Store
