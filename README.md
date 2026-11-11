@@ -57,7 +57,7 @@ Naruszenia reguł MoonBoard (1–2 chwyty startowe i topowe) zwraca jako `warnin
 
 ## Mapa boardu (produkt M)
 
-`board/moonboard2016.json` to jeden plik ze 141 pozycjami chwytów układu MoonBoard 2016. Dla każdego chwytu zawiera:
+`board/moonboard2016.json` to jeden plik ze 140 chwytami układu MoonBoard 2016 (40 OS + 50 A + 50 B). Dla każdego chwytu zawiera:
 pozycję na siatce, współrzędne w cm na płaszczyźnie ściany, zestaw i numer chwytu, orientację z oficjalnej karty
 ustawienia, typ i kierunek, cechy eksperckie GradeNet oraz źródło każdego pola. Opis pól, źródeł i sposobu użycia jest
 w [`board/README.md`](board/README.md).

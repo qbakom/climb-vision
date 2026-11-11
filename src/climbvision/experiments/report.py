@@ -58,7 +58,10 @@ def write_report() -> dict:
             "models": [{"name": r["spec"]["name"], "metrics": _slim(r["metrics"])} for r in fin["rows"]],
         },
         "literature": None if not lit else {
-            "split_sizes": lit["split_sizes"], "test_hold_sets_also_in_train": lit["test_hold_sets_also_in_train"],
+            "split_sizes": lit["split_sizes"],
+            "problems_with_merged_hold_entries": lit["problems_with_merged_hold_entries"],
+            "test_problems_whose_holds_also_form_a_train_problem":
+                lit["test_problems_whose_holds_also_form_a_train_problem"],
             "published_reference": lit["published_reference"],
             "ours": [{"name": r["spec"]["name"], "dev": r["dev"]["v"], "test": r["test"]["v"]} for r in lit["ours"]],
         },
