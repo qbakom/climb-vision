@@ -1,0 +1,193 @@
+{
+  "download": {
+    "first_downloaded_utc": "2026-11-11T19:53:05+00:00",
+    "source_repo": "https://github.com/jrchang612/MoonBoardRNN",
+    "source_commit": "f25af6dd163c247e8bc150e612ac232618502031"
+  },
+  "raw_problems": 30642,
+  "valid_problems": 30620,
+  "rejected": {
+    "same_hold_twice": 22
+  },
+  "raw_provenance": {
+    "distinct_setters_removed": 6815,
+    "page_render_time_from_ticks": [
+      "2020-04-22T10:31",
+      "2020-04-23T02:00"
+    ]
+  },
+  "duplicates": {
+    "removed_duplicates": 113,
+    "removed_exact_duplicates": 67,
+    "duplicate_groups": 105,
+    "duplicate_groups_with_grade_disagreement": 26
+  },
+  "after_dedup": 30507,
+  "grade_raw_counts": {
+    "6B": 9,
+    "6B+": 10145,
+    "6C": 3835,
+    "6C+": 4614,
+    "7A": 4040,
+    "7A+": 3071,
+    "7B": 1550,
+    "7B+": 1621,
+    "7C": 1061,
+    "7C+": 389,
+    "8A": 181,
+    "8A+": 51,
+    "8B": 29,
+    "8B+": 24
+  },
+  "with_user_grade": 8929,
+  "benchmarks": 365,
+  "repeats_quantiles": {
+    "0.25": 1.0,
+    "0.5": 3.0,
+    "0.75": 10.0,
+    "0.9": 25.0,
+    "0.99": 658.3999999999869
+  },
+  "by_threshold": [
+    {
+      "min_repeats": 0,
+      "n": 30507,
+      "per_side": {
+        "train": 22042,
+        "val": 3889,
+        "test": 4576
+      },
+      "benchmarks": 365
+    },
+    {
+      "min_repeats": 1,
+      "n": 25016,
+      "per_side": {
+        "train": 18073,
+        "val": 3190,
+        "test": 3753
+      },
+      "benchmarks": 365
+    },
+    {
+      "min_repeats": 2,
+      "n": 20641,
+      "per_side": {
+        "train": 14988,
+        "val": 2588,
+        "test": 3065
+      },
+      "benchmarks": 365
+    },
+    {
+      "min_repeats": 3,
+      "n": 17600,
+      "per_side": {
+        "train": 12794,
+        "val": 2217,
+        "test": 2589
+      },
+      "benchmarks": 365
+    },
+    {
+      "min_repeats": 5,
+      "n": 13463,
+      "per_side": {
+        "train": 9727,
+        "val": 1717,
+        "test": 2019
+      },
+      "benchmarks": 365
+    },
+    {
+      "min_repeats": 10,
+      "n": 8238,
+      "per_side": {
+        "train": 5957,
+        "val": 1046,
+        "test": 1235
+      },
+      "benchmarks": 363
+    },
+    {
+      "min_repeats": 20,
+      "n": 3950,
+      "per_side": {
+        "train": 2854,
+        "val": 502,
+        "test": 594
+      },
+      "benchmarks": 360
+    },
+    {
+      "min_repeats": 50,
+      "n": 1494,
+      "per_side": {
+        "train": 1073,
+        "val": 187,
+        "test": 234
+      },
+      "benchmarks": 347
+    },
+    {
+      "min_repeats": 100,
+      "n": 852,
+      "per_side": {
+        "train": 603,
+        "val": 109,
+        "test": 140
+      },
+      "benchmarks": 334
+    }
+  ],
+  "grade_distribution": {
+    "after_dedup": {
+      "6B+": 10097,
+      "6C": 3823,
+      "6C+": 4607,
+      "7A": 4031,
+      "7A+": 3055,
+      "7B": 1545,
+      "7B+": 1620,
+      "7C": 1055,
+      "7C+": 389,
+      "8A": 181,
+      "8A+": 51,
+      "8B": 29,
+      "8B+": 24
+    },
+    "repeats_ge_5": {
+      "6B+": 6021,
+      "6C": 2067,
+      "6C+": 1531,
+      "7A": 1465,
+      "7A+": 816,
+      "7B": 652,
+      "7B+": 471,
+      "7C": 291,
+      "7C+": 110,
+      "8A": 33,
+      "8A+": 4,
+      "8B": 2,
+      "8B+": 0
+    }
+  },
+  "holds_per_problem": {
+    "3": 13,
+    "4": 442,
+    "5": 2314,
+    "6": 5972,
+    "7": 7681,
+    "8": 6311,
+    "9": 3615,
+    "10": 1907,
+    "11": 998,
+    "12": 543,
+    "13": 320,
+    "14": 384,
+    "15": 3,
+    "16": 2,
+    "25": 1,
+    "26": 1
+  }
+}

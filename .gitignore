@@ -18,3 +18,7 @@ data/cache/
 
 # Smoke runs (climbvision-pipeline --fast)
 results/smoke/
+
+# Per-problem predictions carry the dataset's grade labels; the pipeline writes them locally
+# (data/README.md, section 6).
+results/**/*predictions*.csv

@@ -46,7 +46,7 @@ Surowych danych nie ma w repozytorium. Każdy pobiera je sam z oryginalnego źr�
 | ≥ 10 przejść | 8 238 | `by_threshold` |
 | ≥ 20 przejść | 3 950 | `by_threshold` |
 
-Próg dla treningu wybrano na walidacji (`results/threshold/threshold_table.md`). Ewaluacja obejmuje trasy z ≥ 5 przejściami,
+Próg dla treningu wybrano na walidacji: ≥ 2 przejścia, bo dało najmniejsze MAE (`chosen_t_train` w `results/threshold/threshold_metrics.json`; tabela: `results/threshold/threshold_table.md`). Ewaluacja obejmuje trasy z ≥ 5 przejściami,
 bo dopiero od tej liczby przejść pojawia się wycena użytkowników. Na części treningowej user grade ma 77 z 3 067 tras
 z 3–4 przejściami, 1 518 z 3 770 tras z 5–9 przejściami i 2 351 z 3 103 tras z 10–19 przejściami
 (`label_noise` w `results/threshold/threshold_metrics.json`). Wyniki dla progów 1, 10 i 20 też są raportowane.
@@ -99,7 +99,9 @@ jest więc mocnym baseline'em dla dokładności dokładnej. Dlatego raportujemy 
   1. Sami nie zbieramy danych z moonboard.com i nie obchodzimy logowania. Używamy wyłącznie zbioru opublikowanego
      publicznie przez badaczy w 2020 r.
   2. Surowych ani przetworzonych danych tras nie umieszczamy w repozytorium. Każdy pobiera je skryptem z oryginalnego źródła.
-     W repozytorium są tylko ID problemów (podział) i zagregowane wyniki.
+     W repozytorium są tylko ID problemów (podział, w tym lista 113 usuniętych duplikatów z wyceną i liczbą przejść),
+     zagregowane wyniki i 25 przykładów największych błędów w `results/error_analysis/` (ID, link, wycena, chwyty).
+     Przewidywania dla pojedynczych problemów (`results/**/*predictions*.csv`) pipeline zapisuje tylko lokalnie.
   3. Dane autorów tras (imię, nazwisko, miasto, kraj, ID konta; 6 815 autorów,
      `raw_provenance.distinct_setters_removed`) usuwamy przy pierwszym wczytaniu (`prepare.py`). Model ich nie potrzebuje.
   4. Użycie wyłącznie dydaktyczno-badawcze, bez celów komercyjnych.

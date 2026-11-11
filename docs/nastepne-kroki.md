@@ -2,34 +2,35 @@
 
 ## 1. Oceniarka: kolejna iteracja
 
-WYNIKI-A (uzupełniane po przebiegu)
+Punkt wyjścia: DeepSet + CORAL, test MAE 0,678, benchmarki MAE 1,194 (README § Wyniki).
+
+* **Trudne trasy są zaniżane** (od 6C+ średnio o 0,65–1,95 stopnia, `results/error_analysis/`). Do sprawdzenia: wagi klas
+  albo koszt błędu w stracie, progi CORAL dobrane pod MAE, osobne metryki dla ≥ 7A.
+* **Etykiety:** wycena autora i użytkowników zgadza się w 77,7% tras z ≥ 20 przejściami. Do sprawdzenia: uczenie na
+  wycenie społeczności tam, gdzie jest, albo na miękkich etykietach.
+* **Hipoteza opiekuna:** ręczna anotacja typu i kierunku 140 chwytów (pole `manual` w mapie) i ponowny pomiar; atrybuty
+  pomagają dziś tylko modelowi bez tożsamości chwytów (`results/hypothesis/`).
+* **Sekwencja ruchów:** cechy kolejności ruchów (jak BetaMove w GradeNet), docelowo prawdziwe bety z wideo (§ 3).
+* **Ocena:** benchmarków w teście jest tylko 67, więc wyniki na nich podajemy z przedziałem ufności (bootstrap).
 
 ## 2. Generator tras o zadanej trudności z `predict()`
 
 * **Pętla:** propozycja trasy → `predict(route)` → kara `|E[wycena] − cel|` + kary za łamanie reguł → poprawka.
-  Na start: przeszukiwanie lokalne (symulowane wyżarzanie). Ruchy: dodaj, usuń albo przesuń chwyt na sąsiednie pole;
-  start na dole (rzędy 2–6), top w rzędzie 18. Później model generatywny warunkowany wyceną,
-  np. jak DeepRouteSet z repozytorium GradeNet albo dyfuzja na zbiorach chwytów.
-* **Testy poprawności przed oceną:** 1–2 chwyty startowe i 1–2 topowe (`Route.problems()`), wszystkie chwyty z mapy
-  boardu, osiągalność. Osiągalność: każdy ruch w kolejności wysokości nie dłuższy niż ruchy w prawdziwych trasach;
-  próg to wysoki percentyl cechy `max_step` w danych. Bez „wiszących” chwytów.
-* **Bez kopii istniejących tras:** odrzucamy trasę, jeśli jakaś trasa ze zbioru ma ten sam zestaw chwytów
-  (`hold_key` z `data/split.py`) albo podobieństwo Jaccarda zbiorów chwytów ≥ 0,8 (próg do ustalenia).
-* **Niepewność:** `GradePrediction.probabilities` pozwala odrzucać trasy, przy których model jest niepewny
-  (płaski rozkład), zamiast ufać samej wycenie punktowej.
-* **Test na prawdziwym boardzie (ślepy):** np. 10 tras wygenerowanych na 3 poziomach + 10 prawdziwych benchmarków
-  z tych samych wycen, w losowej kolejności. Wspinacze wyceniają je, nie wiedząc, które są wygenerowane.
-  Mierzymy MAE między celem a wyceną wspinaczy i porównujemy z MAE dla benchmarków. Potrzebny dostęp do
-  MoonBoard 2016 (Grzesiek ustala ściankę). Liczby tras to propozycja.
+  Na start przeszukiwanie lokalne (dodaj, usuń albo przesuń chwyt; start w rzędach 2–6, top w rzędzie 18), później model
+  generatywny warunkowany wyceną (np. DeepRouteSet z repozytorium GradeNet).
+* **Poprawność:** 1–2 chwyty startowe i topowe (`Route.problems()`), tylko chwyty z mapy, żaden ruch dłuższy niż wysoki
+  percentyl `max_step` w prawdziwych trasach. Odrzucamy kopie istniejących tras (ten sam `hold_key` albo podobieństwo
+  Jaccarda ≥ 0,8, próg do ustalenia) i trasy z płaskim rozkładem `GradePrediction.probabilities`.
+* **Ślepy test na boardzie:** np. 10 tras wygenerowanych na 3 poziomach i 10 benchmarków z tych samych wycen, w losowej
+  kolejności. Wspinacze wyceniają je, nie wiedząc, które są wygenerowane; porównujemy MAE celu z MAE benchmarków.
+  Liczby to propozycja; ściankę z MoonBoard 2016 ustala Grzesiek.
 
 ## 3. Wideo + model: bety i ocena przejścia względem wzorca
 
-* Z nagrań (`schemas/video-analysis.schema.json`) odczytujemy **prawdziwą kolejność ruchów** (`stats.hand_sequence`:
-  która ręka, który chwyt, kiedy). To bety, których dane z MoonBoard nie zawierają.
-* Bety służą dwóm celom: (1) cechy sekwencyjne dla oceniarki, jak w BetaMove/GradeNet, ale z prawdziwych przejść zamiast
-  heurystyki; (2) **ocena przejścia 0–100% względem wzorca**. Sekwencję i czasy użytkownika wyrównujemy do bety wzorcowej
-  (np. DTW na sekwencji chwytów + kara za błędy i postoje z aspektów 2–3) i mapujemy na skalę 0–100.
-* Wymaga to kilku wzorcowych przejść na trasę. Proponujemy zacząć od 5 popularnych benchmarków 6B+–6C+.
+* Z nagrań odczytujemy **prawdziwe bety** (`stats.hand_sequence`: ręka, chwyt, czas), których dane MoonBoard nie mają.
+  Służą jako cechy sekwencyjne oceniarki zamiast heurystyki BetaMove oraz do **oceny przejścia 0–100% względem wzorca**:
+  sekwencję użytkownika wyrównujemy do bety wzorcowej (np. DTW) z karami za błędy i postoje z aspektów 2–3.
+* Potrzeba kilku wzorcowych przejść na trasę; na start 5 popularnych benchmarków 6B+–6C+.
 
 ## 4. Proponowany podział pierwszych zadań (6 osób)
 

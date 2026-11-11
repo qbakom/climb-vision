@@ -148,14 +148,18 @@ Każda liczba ma źródło; dokument nie ocenia tematu projektu.
   4. seed 0: 24 603 / 3 000 / 3 000;
   5. po usunięciu repeats = 0: 20 157 / 2 442 / 2 497.
 - Etap `literature` (`src/climbvision/experiments/stages.py`) trenuje na części train tego podziału, ocenia na dev i test w klasach V4–V13 i zestawia wynik z wierszami z [PG T1].
-  - **Nasze wyniki: `results/literature/literature_table.md`.**
-  - Faktycznie użyte liczności zapisuje `results/literature/gradenet_split.json` (`split_sizes`).
+  - **Nasze wyniki: `results/literature/literature_table.md`** (opis i zastrzeżenia: README § Wyniki).
+  - Etap używa dokładnie tego podziału: 20 157 / 2 442 / 2 497 (`split_sizes` w `results/literature/gradenet_split.json`).
+    12 tras podziału (10 train, 2 test) ma w surowym pliku powtórzony wpis chwytu; `prepare` je odrzuca, więc w tym
+    eksperymencie scalamy powtórzenia (`extra_routes` w `data/processed/gradenet_split.json`).
+  - Kontrola: nasz baseline klasy większościowej na tym teście daje 34.24% / 63.32% / F1 0.0510 / MAE 1.470, czyli
+    dokładnie wartości [OW-E] z tabeli w § 3.
 - „GradeNet” ma w literaturze dwie wersje wyniku: 46.7 / 84.7 (oryginał [GN T2 s.3]) i 47.78 / 86.98 (re-run [PG T1 s.2]); trzeba podawać, o którą chodzi. DF w tekście cytuje 47.5 / 84.8 [DF s.4], czyli kolumnę dev z [GN T2].
 
 **(b) Przecieki w tym podziale** [OW-E]
 - **Brak deduplikacji.** W surowym pliku jest 60 grup identycznych zestawów chwytów (127 problemów). 5 problemów testowych ma ten sam zestaw (start, środek, top) co jakiś problem treningowy.
-  - Pipeline liczy to bez rozróżniania ról (`hold_key`) i zapisuje jako `test_hold_sets_also_in_train` w `gradenet_split.json`.
-  - Definicje się różnią, więc liczby mogą się różnić.
+  - Pipeline liczy oba warianty (`test_problems_whose_holds_also_form_a_train_problem` w
+    `results/literature/gradenet_split.json`): 5 tras z tymi samymi rolami (jak wyżej) i 11 bez względu na role.
 - **Podział:** losowy, bez stratyfikacji, wykonany przed filtrem repeats ≥ 1.
 - **Benchmarki:** 290 w train, 44 w dev, 33 w teście. Wyniku tylko na benchmarkach (n = 33) żadna praca nie podaje.
 - **Rzadkie klasy w teście:** V11 ma 11 problemów, V12 i V13 po 1. GradeNet ma dla V12 i V13 F1 = 0 [repo], a macro-F1 waży te klasy jak każdą inną.

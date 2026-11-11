@@ -1,0 +1,293 @@
+{
+  "created_utc": "2026-11-11T21:24:55+00:00",
+  "git_commit": "dd69d57978e4484ffb115c3a800a9260f09cd7e5",
+  "t_train": 2,
+  "main_eval_threshold": 5,
+  "final_model": {
+    "kind": "setnet",
+    "arch": "deepset",
+    "head": "coral",
+    "attributes": false,
+    "hold_embedding": true,
+    "name": "deepset-coral"
+  },
+  "selection_rule": "lowest Font MAE on validation (repeats >= 5) among rungs 2-4; attribute variant only if the hypothesis test passes",
+  "final_training_data": "train + val sides, repeats >= t_train",
+  "models_measured_on_test": [
+    {
+      "kind": "prior",
+      "prior": "majority",
+      "name": "prior_majority"
+    },
+    {
+      "kind": "prior",
+      "prior": "median",
+      "name": "prior_median"
+    },
+    {
+      "kind": "sklearn",
+      "family": "logreg",
+      "features": "geom",
+      "ordinal": true,
+      "params": {},
+      "name": "logreg[geom]-ordinal"
+    },
+    {
+      "kind": "sklearn",
+      "family": "hgb",
+      "features": "onehot+geom",
+      "ordinal": true,
+      "params": {
+        "max_iter": 400
+      },
+      "name": "hgb[onehot+geom]-ordinal"
+    },
+    {
+      "kind": "setnet",
+      "arch": "deepset",
+      "head": "coral",
+      "attributes": false,
+      "hold_embedding": true,
+      "name": "deepset-coral"
+    },
+    {
+      "kind": "setnet",
+      "arch": "deepset",
+      "head": "coral",
+      "attributes": true,
+      "hold_embedding": true,
+      "name": "deepset+attr-coral"
+    }
+  ],
+  "val_metrics_of_selected": {
+    "font": {
+      "n": 1717,
+      "exact_acc": 0.5200931857891672,
+      "within1_acc": 0.8287711124053582,
+      "mae": 0.7052999417588818,
+      "macro_f1": 0.26683985448325165
+    },
+    "v": {
+      "n": 1717,
+      "exact_acc": 0.5987186953989516,
+      "within1_acc": 0.9219569015725102,
+      "mae": 0.49504950495049505,
+      "macro_f1": 0.32138389633637576
+    },
+    "mean_signed_error_font": -0.32090856144437974,
+    "confusion_font": {
+      "labels": [
+        "6B+",
+        "6C",
+        "6C+",
+        "7A",
+        "7A+",
+        "7B",
+        "7B+",
+        "7C",
+        "7C+",
+        "8A",
+        "8A+",
+        "8B",
+        "8B+"
+      ],
+      "matrix": [
+        [
+          684,
+          52,
+          26,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          126,
+          74,
+          49,
+          12,
+          2,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          51,
+          69,
+          39,
+          28,
+          7,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          13,
+          38,
+          67,
+          35,
+          30,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          9,
+          21,
+          37,
+          22,
+          9,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          7,
+          23,
+          25,
+          17,
+          9,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          10,
+          19,
+          8,
+          14,
+          4,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          5,
+          7,
+          8,
+          10,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          5,
+          4,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}

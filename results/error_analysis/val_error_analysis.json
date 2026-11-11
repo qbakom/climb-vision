@@ -1,0 +1,540 @@
+{
+  "model": "deepset-coral",
+  "per_true_grade": [
+    {
+      "true_grade": "6B+",
+      "n": 768,
+      "exact": 0.890625,
+      "within1": 0.9583333333333334,
+      "mae": 0.16276041666666666,
+      "mean_signed_error": 0.16276041666666666
+    },
+    {
+      "true_grade": "6C",
+      "n": 264,
+      "exact": 0.2803030303030303,
+      "within1": 0.9431818181818182,
+      "mae": 0.7916666666666666,
+      "mean_signed_error": -0.16287878787878787
+    },
+    {
+      "true_grade": "6C+",
+      "n": 195,
+      "exact": 0.2,
+      "within1": 0.6974358974358974,
+      "mae": 1.1076923076923078,
+      "mean_signed_error": -0.6461538461538462
+    },
+    {
+      "true_grade": "7A",
+      "n": 187,
+      "exact": 0.18716577540106952,
+      "within1": 0.7058823529411765,
+      "mae": 1.1925133689839573,
+      "mean_signed_error": -0.7540106951871658
+    },
+    {
+      "true_grade": "7A+",
+      "n": 104,
+      "exact": 0.21153846153846154,
+      "within1": 0.6538461538461539,
+      "mae": 1.2403846153846154,
+      "mean_signed_error": -0.875
+    },
+    {
+      "true_grade": "7B",
+      "n": 83,
+      "exact": 0.20481927710843373,
+      "within1": 0.6144578313253012,
+      "mae": 1.2891566265060241,
+      "mean_signed_error": -1.0240963855421688
+    },
+    {
+      "true_grade": "7B+",
+      "n": 60,
+      "exact": 0.23333333333333334,
+      "within1": 0.43333333333333335,
+      "mae": 1.65,
+      "mean_signed_error": -1.45
+    },
+    {
+      "true_grade": "7C",
+      "n": 37,
+      "exact": 0.16216216216216217,
+      "within1": 0.43243243243243246,
+      "mae": 1.945945945945946,
+      "mean_signed_error": -1.945945945945946
+    },
+    {
+      "true_grade": "7C+",
+      "n": 14,
+      "exact": 0.14285714285714285,
+      "within1": 0.42857142857142855,
+      "mae": 1.6428571428571428,
+      "mean_signed_error": -1.6428571428571428
+    },
+    {
+      "true_grade": "8A",
+      "n": 5,
+      "exact": 0.0,
+      "within1": 0.6,
+      "mae": 1.6,
+      "mean_signed_error": -1.6
+    }
+  ],
+  "by_n_holds": [
+    {
+      "n_holds": "3-4",
+      "n": 11,
+      "exact": 0.18181818181818182,
+      "within1": 0.6363636363636364,
+      "mae": 1.1818181818181819,
+      "mean_signed_error": -0.2727272727272727
+    },
+    {
+      "n_holds": "5-6",
+      "n": 402,
+      "exact": 0.373134328358209,
+      "within1": 0.7487562189054726,
+      "mae": 0.9527363184079602,
+      "mean_signed_error": -0.3855721393034826
+    },
+    {
+      "n_holds": "7-8",
+      "n": 834,
+      "exact": 0.5059952038369304,
+      "within1": 0.8357314148681055,
+      "mae": 0.7158273381294964,
+      "mean_signed_error": -0.3345323741007194
+    },
+    {
+      "n_holds": "9-10",
+      "n": 334,
+      "exact": 0.6347305389221557,
+      "within1": 0.8922155688622755,
+      "mae": 0.5089820359281437,
+      "mean_signed_error": -0.2694610778443114
+    },
+    {
+      "n_holds": "11+",
+      "n": 136,
+      "exact": 0.7867647058823529,
+      "within1": 0.8823529411764706,
+      "mae": 0.35294117647058826,
+      "mean_signed_error": -0.17647058823529413
+    }
+  ],
+  "by_repeats": [
+    {
+      "repeats": "5-9",
+      "n": 671,
+      "exact": 0.4485842026825633,
+      "within1": 0.8301043219076006,
+      "mae": 0.7600596125186289,
+      "mean_signed_error": -0.22056631892697467
+    },
+    {
+      "repeats": "10-19",
+      "n": 544,
+      "exact": 0.6011029411764706,
+      "within1": 0.8455882352941176,
+      "mae": 0.6102941176470589,
+      "mean_signed_error": -0.3272058823529412
+    },
+    {
+      "repeats": "20-49",
+      "n": 315,
+      "exact": 0.6126984126984127,
+      "within1": 0.834920634920635,
+      "mae": 0.6222222222222222,
+      "mean_signed_error": -0.39365079365079364
+    },
+    {
+      "repeats": "50-99",
+      "n": 78,
+      "exact": 0.4358974358974359,
+      "within1": 0.7948717948717948,
+      "mae": 0.8461538461538461,
+      "mean_signed_error": -0.5641025641025641
+    },
+    {
+      "repeats": "100+",
+      "n": 109,
+      "exact": 0.3486238532110092,
+      "within1": 0.7431192660550459,
+      "mae": 0.981651376146789,
+      "mean_signed_error": -0.5229357798165137
+    }
+  ],
+  "by_benchmark": [
+    {
+      "is_benchmark": "False",
+      "n": 1673,
+      "exact": 0.5271966527196653,
+      "within1": 0.8314405260011954,
+      "mae": 0.6951583980872684,
+      "mean_signed_error": -0.3233711894799761
+    },
+    {
+      "is_benchmark": "True",
+      "n": 44,
+      "exact": 0.25,
+      "within1": 0.7272727272727273,
+      "mae": 1.0909090909090908,
+      "mean_signed_error": -0.22727272727272727
+    }
+  ],
+  "by_two_start": [
+    {
+      "n_start": "1",
+      "n": 883,
+      "exact": 0.5141562853907135,
+      "within1": 0.8165345413363534,
+      "mae": 0.7327293318233296,
+      "mean_signed_error": -0.28199320498301245
+    },
+    {
+      "n_start": "2",
+      "n": 834,
+      "exact": 0.526378896882494,
+      "within1": 0.841726618705036,
+      "mae": 0.6762589928057554,
+      "mean_signed_error": -0.36211031175059955
+    }
+  ],
+  "worst": [
+    {
+      "problem_id": "305954",
+      "name": "black-diamond",
+      "url": "https://moonboard.com/Problems/View/305954/black-diamond",
+      "true_grade": "7B+",
+      "y_pred": "6C",
+      "repeats": 28,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "F5",
+      "mid": "G8;J8;F13;I14;E16",
+      "end": "I18"
+    },
+    {
+      "problem_id": "312660",
+      "name": "ab",
+      "url": "https://moonboard.com/Problems/View/312660/ab",
+      "true_grade": "7C",
+      "y_pred": "6C+",
+      "repeats": 23,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "F5",
+      "mid": "B4;F9;E10;F12;E16",
+      "end": "E18"
+    },
+    {
+      "problem_id": "302643",
+      "name": "small-pinches-are-better",
+      "url": "https://moonboard.com/Problems/View/302643/small-pinches-are-better",
+      "true_grade": "7C",
+      "y_pred": "7A",
+      "repeats": 11,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "K5",
+      "mid": "J8;G9;F12;E14",
+      "end": "G18"
+    },
+    {
+      "problem_id": "301410",
+      "name": "sexy-white-pimp-cars",
+      "url": "https://moonboard.com/Problems/View/301410/sexy-white-pimp-cars",
+      "true_grade": "7B+",
+      "y_pred": "6C+",
+      "repeats": 11,
+      "is_benchmark": false,
+      "n_holds": 8,
+      "start": "D5;E6",
+      "mid": "F9;E10;J10;G14;D17",
+      "end": "D18"
+    },
+    {
+      "problem_id": "29968",
+      "name": "balla",
+      "url": "https://moonboard.com/Problems/View/29968/balla",
+      "true_grade": "6B+",
+      "y_pred": "7A+",
+      "repeats": 12,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "B3",
+      "mid": "D7;C10;G13;H16",
+      "end": "E18"
+    },
+    {
+      "problem_id": "29964",
+      "name": "chiusa",
+      "url": "https://moonboard.com/Problems/View/29964/chiusa",
+      "true_grade": "6B+",
+      "y_pred": "7A+",
+      "repeats": 8,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "I4",
+      "mid": "G8;G9;B11;A15;D15",
+      "end": "B18"
+    },
+    {
+      "problem_id": "322131",
+      "name": "elements-of-style",
+      "url": "https://moonboard.com/Problems/View/322131/elements-of-style",
+      "true_grade": "7A",
+      "y_pred": "7C",
+      "repeats": 5,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "H5",
+      "mid": "J5;D7;F11;A14",
+      "end": "D18"
+    },
+    {
+      "problem_id": "221567",
+      "name": "molotov-cocktease",
+      "url": "https://moonboard.com/Problems/View/221567/molotov-cocktease",
+      "true_grade": "7C",
+      "y_pred": "7A",
+      "repeats": 41,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "E6",
+      "mid": "I7;G9;G14;K14",
+      "end": "I18"
+    },
+    {
+      "problem_id": "330646",
+      "name": "squeeze-it",
+      "url": "https://moonboard.com/Problems/View/330646/squeeze-it",
+      "true_grade": "7B+",
+      "y_pred": "6C+",
+      "repeats": 11,
+      "is_benchmark": false,
+      "n_holds": 9,
+      "start": "B3;A5",
+      "mid": "D6;A9;F11;C13;I14;E16",
+      "end": "D18"
+    },
+    {
+      "problem_id": "312547",
+      "name": "friko",
+      "url": "https://moonboard.com/Problems/View/312547/friko",
+      "true_grade": "7A+",
+      "y_pred": "6B+",
+      "repeats": 25,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "B3",
+      "mid": "E8;H10;E13;H14;E16",
+      "end": "I18"
+    },
+    {
+      "problem_id": "327583",
+      "name": "nosobeslaspresas-6b",
+      "url": "https://moonboard.com/Problems/View/327583/nosobeslaspresas-6b",
+      "true_grade": "6B+",
+      "y_pred": "7A+",
+      "repeats": 11,
+      "is_benchmark": false,
+      "n_holds": 8,
+      "start": "K5",
+      "mid": "K8;C9;I10;I14;E16",
+      "end": "A18;D18"
+    },
+    {
+      "problem_id": "348923",
+      "name": "davland",
+      "url": "https://moonboard.com/Problems/View/348923/davland",
+      "true_grade": "7C",
+      "y_pred": "7A",
+      "repeats": 5,
+      "is_benchmark": false,
+      "n_holds": 9,
+      "start": "I4",
+      "mid": "I7;K9;J10;J12;G13;I15;F16",
+      "end": "G18"
+    },
+    {
+      "problem_id": "132060",
+      "name": "brosler-premiere",
+      "url": "https://moonboard.com/Problems/View/132060/brosler-premiere",
+      "true_grade": "7C",
+      "y_pred": "7A",
+      "repeats": 50,
+      "is_benchmark": false,
+      "n_holds": 8,
+      "start": "K5",
+      "mid": "E7;I8;I12;J12;I15;G17",
+      "end": "I18"
+    },
+    {
+      "problem_id": "169262",
+      "name": "bound-by-tension",
+      "url": "https://moonboard.com/Problems/View/169262/bound-by-tension",
+      "true_grade": "7C",
+      "y_pred": "7A",
+      "repeats": 145,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "B3;F5",
+      "mid": "G9;K11;G15",
+      "end": "K18"
+    },
+    {
+      "problem_id": "273456",
+      "name": "total-eclipse-of-my-ass",
+      "url": "https://moonboard.com/Problems/View/273456/total-eclipse-of-my-ass",
+      "true_grade": "7B",
+      "y_pred": "6C",
+      "repeats": 25,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "I5",
+      "mid": "F7;D9;D12;E15",
+      "end": "G18"
+    },
+    {
+      "problem_id": "70051",
+      "name": "psyke-is-high",
+      "url": "https://moonboard.com/Problems/View/70051/psyke-is-high",
+      "true_grade": "6C",
+      "y_pred": "7B",
+      "repeats": 5,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "B4;D6",
+      "mid": "C9;D10;A13;D16",
+      "end": "C18"
+    },
+    {
+      "problem_id": "307498",
+      "name": "double-black",
+      "url": "https://moonboard.com/Problems/View/307498/double-black",
+      "true_grade": "7B+",
+      "y_pred": "6C+",
+      "repeats": 13,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "I4",
+      "mid": "G8;J8;F13;I14;E16",
+      "end": "I18"
+    },
+    {
+      "problem_id": "306883",
+      "name": "featherbagger",
+      "url": "https://moonboard.com/Problems/View/306883/featherbagger",
+      "true_grade": "7B+",
+      "y_pred": "7A",
+      "repeats": 28,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "F5",
+      "mid": "C7;I10;F13;E16",
+      "end": "B18"
+    },
+    {
+      "problem_id": "298294",
+      "name": "vegan-amazeballs",
+      "url": "https://moonboard.com/Problems/View/298294/vegan-amazeballs",
+      "true_grade": "7A",
+      "y_pred": "6B+",
+      "repeats": 21,
+      "is_benchmark": false,
+      "n_holds": 9,
+      "start": "J5;F6",
+      "mid": "G2;G8;E10;F10;F14;E16",
+      "end": "E18"
+    },
+    {
+      "problem_id": "304074",
+      "name": "strawberry-squid",
+      "url": "https://moonboard.com/Problems/View/304074/strawberry-squid",
+      "true_grade": "7C",
+      "y_pred": "7A+",
+      "repeats": 11,
+      "is_benchmark": false,
+      "n_holds": 6,
+      "start": "C5;D5",
+      "mid": "F9;D11;F15",
+      "end": "D18"
+    },
+    {
+      "problem_id": "332306",
+      "name": "furia-demoniaca",
+      "url": "https://moonboard.com/Problems/View/332306/furia-demoniaca",
+      "true_grade": "7A",
+      "y_pred": "6B+",
+      "repeats": 12,
+      "is_benchmark": false,
+      "n_holds": 9,
+      "start": "C6;D6",
+      "mid": "D7;A9;D10;C13;E13;E15",
+      "end": "G18"
+    },
+    {
+      "problem_id": "309382",
+      "name": "project-1",
+      "url": "https://moonboard.com/Problems/View/309382/project-1",
+      "true_grade": "7B+",
+      "y_pred": "7A",
+      "repeats": 5,
+      "is_benchmark": false,
+      "n_holds": 8,
+      "start": "J2;H5",
+      "mid": "H8;D9;G11;E14;H16",
+      "end": "G18"
+    },
+    {
+      "problem_id": "185624",
+      "name": "spew-4",
+      "url": "https://moonboard.com/Problems/View/185624/spew-4",
+      "true_grade": "7A",
+      "y_pred": "6B+",
+      "repeats": 6,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "I5",
+      "mid": "E8;G8;G13;E15;E16",
+      "end": "C18"
+    },
+    {
+      "problem_id": "154808",
+      "name": "3",
+      "url": "https://moonboard.com/Problems/View/154808/3",
+      "true_grade": "7A",
+      "y_pred": "6B+",
+      "repeats": 101,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "F5",
+      "mid": "J8;I11;K11;G13;E14",
+      "end": "E18"
+    },
+    {
+      "problem_id": "171012",
+      "name": "robert-paulson",
+      "url": "https://moonboard.com/Problems/View/171012/robert-paulson",
+      "true_grade": "7C",
+      "y_pred": "7A+",
+      "repeats": 8,
+      "is_benchmark": false,
+      "n_holds": 7,
+      "start": "A5;C5",
+      "mid": "H9;B11;I12;G15",
+      "end": "K18"
+    }
+  ],
+  "vs_user_grade_r20": {
+    "n": 444,
+    "model_equals_setter_grade": 0.49324324324324326,
+    "model_equals_user_grade": 0.4797297297297297,
+    "setter_equals_user_grade": 0.777027027027027,
+    "model_mae_vs_user_grade": 0.9594594594594594,
+    "model_mae_vs_setter_grade": 0.7972972972972973
+  }
+}
