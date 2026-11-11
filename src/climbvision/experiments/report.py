@@ -23,6 +23,7 @@ def write_report() -> dict:
     thr = _read("threshold/threshold_metrics.json")
     lad = _read("ladder/val_metrics.json")
     hyp = _read("hypothesis/hypothesis.json")
+    grp = _read("hypothesis/attribute_groups.json")
     sel = _read("selection.json")
     fin = _read("final/test_metrics.json")
     lit = _read("literature/gradenet_split.json")
@@ -51,6 +52,12 @@ def write_report() -> dict:
                       "bootstrap_b_minus_a": r["bootstrap_b_minus_a"]} for r in hyp["rows"]],
             "adopted": hyp["adopt_attributes_in_final_model"],
         },
+        "hypothesis_attribute_groups": None if not grp else {
+            "note": grp["note"],
+            "rows": [{"hold_identity": r["hold_identity"], "group": r["group"], "a": r["a"]["name"],
+                      "b": r["b"]["name"], "a_val": r["a"]["metrics"]["font"], "b_val": r["b"]["metrics"]["font"],
+                      "bootstrap_b_minus_a": r["bootstrap_b_minus_a"]} for r in grp["rows"]],
+        },
         "selection": sel,
         "test": None if not fin else {
             "final_model": fin["final_model"], "eval_sizes": fin["eval_sizes"], "n_train_final": fin["n_train_final"],
@@ -70,7 +77,8 @@ def write_report() -> dict:
     (RESULTS_DIR / "metrics.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     parts = ["# Wyniki ClimbVision MVP (generowane automatycznie przez `climbvision-pipeline`)", ""]
     for rel in ("final/test_table.md", "ladder/ladder_table.md", "literature/literature_table.md",
-                "hypothesis/hypothesis_table.md", "threshold/threshold_table.md", "error_analysis/val_error_analysis.md"):
+                "hypothesis/hypothesis_table.md", "hypothesis/attribute_groups_table.md",
+                "threshold/threshold_table.md", "error_analysis/val_error_analysis.md"):
         p = RESULTS_DIR / rel
         if p.exists():
             body = p.read_text(encoding="utf-8").replace("\n# ", "\n## ")

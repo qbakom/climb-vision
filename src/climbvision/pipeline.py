@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-STAGES = ["download", "prepare", "split", "datastats", "threshold", "ladder", "hypothesis", "select", "final",
-          "literature", "errors", "report"]
+STAGES = ["download", "prepare", "split", "datastats", "threshold", "ladder", "hypothesis", "attributes", "select",
+          "final", "literature", "errors", "report"]
 
 
 def run(stages: list[str], fast: bool = False) -> None:
@@ -64,6 +64,8 @@ def run(stages: list[str], fast: bool = False) -> None:
             S.stage_ladder(_load("threshold/threshold_metrics.json")["chosen_t_train"], fast)
         elif st == "hypothesis":
             S.stage_hypothesis(_load("ladder/val_metrics.json"), fast)
+        elif st == "attributes":
+            S.stage_attributes(_load("ladder/val_metrics.json"), fast)
         elif st == "select":
             S.stage_select(_load("threshold/threshold_metrics.json"), _load("ladder/val_metrics.json"),
                            _load("hypothesis/hypothesis.json"))

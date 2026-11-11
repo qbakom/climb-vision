@@ -78,6 +78,19 @@ def test_merged_route_drops_repeated_hold_entries():
                                 [f"{h}:t" for h in r["end"].split(";")])).problems() == []
 
 
+def test_attribute_groups_partition_columns():
+    from climbvision.features import ATTRIBUTE_GROUPS, attribute_aggregates, attribute_group_columns
+
+    _, names = attribute_aggregates([EXAMPLE], load_board())
+    cols = {g: set(attribute_group_columns(names, g)) for g in ATTRIBUTE_GROUPS}
+    sources = ("crux", "gradenet", "mount")
+    assert set().union(*(cols[g] for g in sources)) == set(range(len(names)))  # every column has one source
+    assert all(not (cols[a] & cols[b]) for a in sources for b in sources if a < b)
+    assert len(cols["pairs"]) == 4 and cols["pairs"] <= cols["crux"] | cols["gradenet"]
+    with pytest.raises(ValueError):
+        attribute_group_columns(names, "colour")
+
+
 def test_test_ids_checksum():
     text = (SPLIT_DIR / "test_ids.txt").read_bytes()
     expected = (SPLIT_DIR / "test_ids.sha256").read_text().split()[0]

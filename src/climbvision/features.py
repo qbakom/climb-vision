@@ -163,6 +163,35 @@ def direction_pair_features(route: Route, board: Board, lat: dict[str, np.ndarra
 PAIR_NAMES = ["same_dir:crux", "opposite_dir:crux", "same_dir:gradenet", "opposite_dir:gradenet"]
 
 
+ATTRIBUTE_GROUPS = {
+    "crux": "CruxCoach hold type + usable-side direction (machine labels), with its same/opposite-direction pairs",
+    "gradenet": "GradeNet expert directional usability + LH/RH scores, with their same/opposite-direction pairs",
+    "mount": "official mounting orientation + hold set (OS / A / B)",
+    "pairs": "only the same/opposite pull-direction pair sums (both sources)",
+}
+
+
+def attribute_group_columns(names: list[str], group: str) -> list[int]:
+    """Indices of the ``attribute_aggregates`` columns that belong to one attribute group."""
+
+    def base(name: str) -> str:  # 'mean:type=edge' -> 'type=edge'; pair names stay whole
+        head, _, rest = name.partition(":")
+        return rest if head in ("mean", "max", "min") else name
+
+    tests = {
+        "crux": lambda b: b.startswith("type=") or b in ("facing_x", "facing_y", "has_facing") or b.endswith(":crux"),
+        "gradenet": lambda b: b in GN_KEYS or b.endswith(":gradenet"),
+        "mount": lambda b: b in ("orient_x", "orient_y") or b.startswith("set="),
+        "pairs": lambda b: b in PAIR_NAMES,
+    }
+    if group not in tests:
+        raise ValueError(f"unknown attribute group {group!r}; known: {sorted(tests)}")
+    idx = [i for i, n in enumerate(names) if tests[group](base(n))]
+    if not idx:
+        raise ValueError(f"attribute group {group!r} has no columns on this board")
+    return idx
+
+
 def attribute_aggregates(routes: list[Route], board: Board) -> tuple[np.ndarray, list[str]]:
     """Route-level mean/max/min of hold attributes + same/opposite pull-direction pair sums."""
     A, cols = hold_attribute_table(board)

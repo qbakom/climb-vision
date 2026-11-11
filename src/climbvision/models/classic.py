@@ -9,7 +9,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from climbvision.board import Board
-from climbvision.features import attribute_aggregates, geometric_matrix, onehot_matrix
+from climbvision.features import attribute_aggregates, attribute_group_columns, geometric_matrix, onehot_matrix
 from climbvision.models.base import GradeModel, cumulative_to_class_proba
 from climbvision.route import Route
 
@@ -39,7 +39,7 @@ class PriorModel(GradeModel):
 
 
 def build_features(routes: list[Route], board: Board, spec: str) -> np.ndarray:
-    """spec: '+'-joined subset of {geom, onehot, attr}."""
+    """spec: '+'-joined subset of {geom, onehot, attr, attr:<group>} (groups: features.ATTRIBUTE_GROUPS)."""
     blocks = []
     for part in spec.split("+"):
         if part == "geom":
@@ -48,6 +48,9 @@ def build_features(routes: list[Route], board: Board, spec: str) -> np.ndarray:
             blocks.append(onehot_matrix(routes, board))
         elif part == "attr":
             blocks.append(attribute_aggregates(routes, board)[0])
+        elif part.startswith("attr:"):
+            X, names = attribute_aggregates(routes, board)
+            blocks.append(X[:, attribute_group_columns(names, part.split(":", 1)[1])])
         else:
             raise ValueError(f"unknown feature block {part!r}")
     return np.hstack(blocks).astype(np.float32)

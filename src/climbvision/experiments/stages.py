@@ -24,7 +24,7 @@ from climbvision.experiments.common import (
     subset,
     write_json,
 )
-from climbvision.features import routes_from_df
+from climbvision.features import ATTRIBUTE_GROUPS, routes_from_df
 from climbvision.grades import FONT_GRADES, FONT_INDEX, GRADENET_V_CLASSES
 from climbvision.metrics import bootstrap_diff, evaluate, evaluate_v_classes
 from climbvision.models.classic import PriorModel, SklearnModel
@@ -306,6 +306,64 @@ def stage_hypothesis(ladder: dict, fast: bool = False) -> dict:
                      f"{a['mae']:.3f} → {b['mae']:.3f} | {bt['diff']:+.3f} [{bt['ci95'][0]:+.3f}, {bt['ci95'][1]:+.3f}] | "
                      f"{bt['p_not_better']:.3f} |")
     (RESULTS / "hypothesis" / "hypothesis_table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return out
+
+
+# ------------------------------------------------------------------------------------------
+# Stage: which attribute group carries the signal (validation only, never used for selection)
+# ------------------------------------------------------------------------------------------
+GROUP_LABELS_PL = {
+    "crux": "typ + kierunek chwytu (CruxCoach, etykiety maszynowe) i pary kierunków z nich",
+    "gradenet": "cechy eksperckie GradeNet (użyteczność w 6 kierunkach, LH/RH) i pary kierunków z nich",
+    "mount": "montaż: oficjalna orientacja + zestaw chwytów",
+    "pairs": "tylko pary kolejnych chwytów ciągnących w tę samą / przeciwną stronę",
+    "all": "wszystkie grupy razem",
+}
+
+
+def stage_attributes(ladder: dict, fast: bool = False) -> dict:
+    """Split the hypothesis-stage signal by attribute group, with the boosting probe, without and with hold
+    identity. Validation only; the adoption rule of the hypothesis stage and the selection ignore it."""
+    df, board = load_data()
+    t_train = ladder["t_train"]
+    train = subset(df, ("train",), t_train)
+    val = subset(df, ("val",), MAIN_EVAL_T)
+    hgb = {"kind": "sklearn", "family": "hgb", "ordinal": False, "params": {"max_iter": 120 if fast else 400}}
+    comparisons = [("geom", f"geom+attr:{g}", g) for g in ATTRIBUTE_GROUPS] + [("geom", "geom+attr", "all")]
+    comparisons.append(("onehot+geom", "onehot+geom+attr:crux", "crux"))
+    cache: dict[str, tuple] = {}
+
+    def run(features: str) -> tuple:
+        if features not in cache:
+            m = model_from_spec({**hgb, "features": features}, N_FONT, fast)
+            r = fit_and_eval(m, train, {"val": val}, board, keep_predictions=True)
+            cache[features] = (m.name, r.metrics["val"], r.predictions["val"][2])
+        return cache[features]
+
+    y = val["grade_idx"].to_numpy()
+    rows = []
+    for fa, fb, group in comparisons:
+        (na, ma, pa), (nb, mb, pb) = run(fa), run(fb)
+        rows.append({"hold_identity": fa.startswith("onehot"), "group": group,
+                     "group_description": ATTRIBUTE_GROUPS.get(group, "all attribute groups together"),
+                     "a": {"name": na, "metrics": ma}, "b": {"name": nb, "metrics": mb},
+                     "bootstrap_b_minus_a": bootstrap_diff(y, pa, pb)})
+    out = {"created_utc": _now(), "git_commit": _git_commit(), "t_train": t_train, "n_val": int(len(val)),
+           "note": "validation only; not used by the hypothesis adoption rule or the model selection",
+           "rows": rows}
+    write_json(RESULTS / "hypothesis" / "attribute_groups.json", out)
+    lines = ["# Która grupa cech chwytów niesie sygnał? (tylko walidacja)", "",
+             f"Model sondujący: hgb (klasyfikacja), trening repeats >= {t_train}, walidacja repeats >= {MAIN_EVAL_T} "
+             f"(n={out['n_val']}). Analiza nie wpływa na wybór modelu ani na regułę przyjęcia cech.", "",
+             "| tożsamość chwytu w modelu | dodana grupa cech | exact A → B | ±1 A → B | MAE A → B | ΔMAE (B−A), 95% CI | "
+             "p(B nie lepszy) |", "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        a, b, bt = r["a"]["metrics"]["font"], r["b"]["metrics"]["font"], r["bootstrap_b_minus_a"]["mae"]
+        lines.append(f"| {'tak (one-hot)' if r['hold_identity'] else 'nie (tylko geometria)'} | "
+                     f"{GROUP_LABELS_PL[r['group']]} | {pct(a['exact_acc'])} → {pct(b['exact_acc'])} | "
+                     f"{pct(a['within1_acc'])} → {pct(b['within1_acc'])} | {a['mae']:.3f} → {b['mae']:.3f} | "
+                     f"{bt['diff']:+.3f} [{bt['ci95'][0]:+.3f}, {bt['ci95'][1]:+.3f}] | {bt['p_not_better']:.3f} |")
+    (RESULTS / "hypothesis" / "attribute_groups_table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
 
 
