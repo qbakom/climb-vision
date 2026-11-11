@@ -59,6 +59,8 @@ i boostingu, CORAL dla sieci na zbiorach chwytów.
 | 4 | DeepSet (zbiór chwytów) | 51,8% / 77,4% / 0,823 | **52,0% / 82,9% / 0,705** |
 | 4 | Set Transformer (zbiór chwytów) | 50,8% / 77,0% / 0,833 | 50,4% / 81,0% / 0,755 |
 
+* Każdy szczebel poprawia poprzedni: MAE najlepszego wariantu szczebla to 1,538 → 1,132 → 0,725 → 0,705. Sieć na
+  zbiorze chwytów wygrywa z boostingiem nieznacznie: o 0,020 na walidacji i o 0,023 na teście (0,678 wobec 0,701).
 * Regresja porządkowa obniża MAE w każdej rodzinie, o 0,08–0,15 stopnia, i podnosi ±1 o 4–6 punktów procentowych.
   Trafienia dokładne zmieniają się o mniej niż 1 punkt; wyjątkiem jest regresja logistyczna (−7 punktów).
 * Set Transformer nie wyprzedził prostszego DeepSetu. Żadnej sieci nie stroiliśmy: hiperparametry są stałe,
@@ -173,7 +175,7 @@ Bez `uv`: `python -m venv .venv && . .venv/bin/activate && pip install -r requir
 
 Etapy pipeline'u (`src/climbvision/pipeline.py`): `download → prepare → split → datastats → threshold → ladder → hypothesis
 → select → final → literature → errors → report`. Wybrane etapy uruchamia `--stages a,b`, a `--from final` startuje od podanego.
-Szybki test dymny to `--fast`: kilka minut, wyniki trafiają do `results/smoke/`, zbiór testowy nie jest używany.
+Test dymny to `--fast`: mniej iteracji i epok, wyniki trafiają do `results/smoke/`, zbiór testowy nie jest używany.
 Seed jest stały (2026), wersje bibliotek są przypięte w `uv.lock` i `requirements.txt`. Na innym CPU wyniki sieci mogą się
 różnić o ułamki punktu procentowego.
 
