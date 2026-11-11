@@ -13,7 +13,9 @@ from __future__ import annotations
 import csv
 import json
 import pickle
+import re
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pandas as pd
@@ -71,8 +73,37 @@ def _join(ids: list[str]) -> str:
     return ";".join(sorted(ids, key=lambda h: (int(h[1:]), h[0])))
 
 
-def prepare_problems() -> pd.DataFrame:
-    raw = safe_load_pickle(RAW_DIR / "moonGen_scrape_2016_final")
+def scrape_provenance(raw: dict) -> dict:
+    """Facts about the raw file that the datasheet cites (computed, then the personal fields are dropped).
+
+    The setter's ProfileImageUrl ends with a cache-busting .NET tick count written when the page was
+    rendered, i.e. when it was scraped (server clock, time zone not stated).
+    """
+    setters, ticks = set(), []
+    for p in raw.values():
+        s = p.get("setter") or {}
+        if s.get("Id"):
+            setters.add(s["Id"])
+        m = re.search(r"\?(\d{15,})$", s.get("ProfileImageUrl") or "")
+        if m:
+            ticks.append(int(m.group(1)))
+
+    def tick_to_iso(t: int) -> str:
+        return (datetime(1, 1, 1) + timedelta(microseconds=t // 10)).isoformat(timespec="minutes")
+
+    return {
+        "distinct_setters_removed": len(setters),
+        "page_render_time_from_ticks": [tick_to_iso(min(ticks)), tick_to_iso(max(ticks))] if ticks else None,
+    }
+
+
+def load_raw_scrape() -> dict:
+    return safe_load_pickle(RAW_DIR / "moonGen_scrape_2016_final")
+
+
+def prepare_problems(raw: dict | None = None) -> pd.DataFrame:
+    raw = load_raw_scrape() if raw is None else raw
+    provenance = scrape_provenance(raw)
     rows, rejected = [], Counter()
     for pid, p in raw.items():
         try:
@@ -126,6 +157,7 @@ def prepare_problems() -> pd.DataFrame:
     df = pd.DataFrame(rows).sort_values("problem_id", key=lambda s: s.astype(int)).reset_index(drop=True)
     df.attrs["n_raw"] = len(raw)
     df.attrs["rejected"] = dict(rejected)
+    df.attrs["provenance"] = provenance
     return df
 
 
@@ -169,11 +201,32 @@ def prepare_hold_features() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def prepare_gradenet_split(problems: pd.DataFrame) -> dict:
-    """IDs (and labels) of the split published with GradeNet; labels are cross-checked."""
+def merged_route(p: dict) -> dict[str, str]:
+    """Route of a raw problem with repeated hold entries merged (first occurrence and role kept)."""
+    seen: set[str] = set()
+    out = {}
+    for role in ("start", "mid", "end"):
+        keep = []
+        for h in p[role]:
+            hid = xy_to_hold_id(*h)
+            if hid not in seen:
+                seen.add(hid)
+                keep.append(hid)
+        out[role] = _join(keep)
+    return out
+
+
+def prepare_gradenet_split(problems: pd.DataFrame, raw: dict | None = None) -> dict:
+    """IDs (and labels) of the split published with GradeNet; labels are cross-checked.
+
+    A few split problems repeat a hold entry in the raw scrape (e.g. the same top listed twice), so
+    ``prepare_problems`` rejects them. Their merged routes are stored under ``extra_routes`` so the
+    literature comparison can use exactly the published split.
+    """
     by_id = problems.set_index("problem_id")
     out: dict = {"source": "https://github.com/jrchang612/MoonBoardRNN/tree/master/preprocessing"}
     mismatches = 0
+    missing: list[str] = []
     for part, fname in (
         ("train", "training_seq_n_12_rmrp0"),
         ("dev", "dev_seq_n_12_rmrp0"),
@@ -183,21 +236,30 @@ def prepare_gradenet_split(problems: pd.DataFrame) -> dict:
         ids = [str(k) for k in d["keys"].tolist()]
         ys = [int(v) for v in d["Y"].tolist()]
         for pid, y in zip(ids, ys):
-            if pid in by_id.index and GRADENET_V_CLASSES[y] != by_id.at[pid, "grade_v"]:
-                mismatches += 1
+            if pid in by_id.index:
+                mismatches += GRADENET_V_CLASSES[y] != by_id.at[pid, "grade_v"]
+            else:
+                missing.append(pid)
         out[part] = ids
         out[f"{part}_labels_v"] = [GRADENET_V_CLASSES[y] for y in ys]
-    out["label_mismatches_vs_scrape"] = mismatches
+    out["label_mismatches_vs_scrape"] = int(mismatches)
+    if missing and raw is None:
+        raw = load_raw_scrape()
+    raw_by_id = {str(k): v for k, v in (raw or {}).items()}
+    out["extra_routes"] = {pid: merged_route(raw_by_id[pid]) for pid in missing}
+    out["extra_routes_note"] = ("split problems rejected by prepare_problems (a hold entry repeated in the raw "
+                                "scrape); repeated entries merged, first occurrence and role kept")
     return out
 
 
 def prepare() -> pd.DataFrame:
     ensure_dirs()
-    problems = prepare_problems()
+    raw = load_raw_scrape()
+    problems = prepare_problems(raw)
     problems.to_csv(PROBLEMS_CSV, index=False)
     holds = prepare_hold_features()
     holds.to_csv(HOLD_FEATURES_CSV, index=False)
-    split = prepare_gradenet_split(problems)
+    split = prepare_gradenet_split(problems, raw)
     GRADENET_SPLIT_JSON.write_text(json.dumps(split))
     stats = {
         "n_raw": problems.attrs["n_raw"],
@@ -206,6 +268,9 @@ def prepare() -> pd.DataFrame:
         "n_hold_features": len(holds),
         "gradenet_split_sizes": {k: len(split[k]) for k in ("train", "dev", "test")},
         "gradenet_label_mismatches": split["label_mismatches_vs_scrape"],
+        "gradenet_split_problems_with_merged_holds": {
+            k: sum(pid in split["extra_routes"] for pid in split[k]) for k in ("train", "dev", "test")},
+        "provenance": problems.attrs["provenance"],
     }
     (PROBLEMS_CSV.parent / "prepare_stats.json").write_text(json.dumps(stats, indent=2))
     print(f"[prepare] {json.dumps(stats)}")

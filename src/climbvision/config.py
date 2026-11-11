@@ -12,9 +12,11 @@ ROOT = Path(os.environ.get("CLIMBVISION_ROOT", Path(__file__).resolve().parents[
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 PROCESSED_DIR = DATA_DIR / "processed"
-RESULTS_DIR = ROOT / "results"
-SPLIT_DIR = RESULTS_DIR / "split"
-MODELS_DIR = ROOT / "models"
+# Smoke runs (`climbvision-pipeline --fast`) redirect results and models to results/smoke/ so they can
+# never overwrite the reported numbers or the shipped model. The frozen split always stays in results/split.
+RESULTS_DIR = Path(os.environ.get("CLIMBVISION_RESULTS_DIR", ROOT / "results"))
+SPLIT_DIR = ROOT / "results" / "split"
+MODELS_DIR = Path(os.environ.get("CLIMBVISION_MODELS_DIR", ROOT / "models"))
 BOARD_PATH = ROOT / "board" / "moonboard2016.json"
 
 PROBLEMS_CSV = PROCESSED_DIR / "problems.csv"

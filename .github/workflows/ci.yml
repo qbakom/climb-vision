@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install (locked versions, CPU torch)
+        run: uv sync --extra dev --locked
+      - name: Unit tests (board map, split checksum, video contract, saved model)
+        run: uv run pytest
+      - name: Validate the video-analysis example
+        run: uv run climbvision-video validate schemas/examples/video-analysis.example.json
+      - name: Grade one route with the saved model
+        run: uv run climbvision-predict "F5:s E8 H10 G13 E15 G18:t"

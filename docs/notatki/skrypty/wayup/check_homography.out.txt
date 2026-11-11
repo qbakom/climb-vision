@@ -1,0 +1,62 @@
+green p1 stored H == getPerspectiveTransform(stored points): True
+green p10 stored H == getPerspectiveTransform(stored points): True
+green p2a no homography_mat; using LSQ homography from 350 points
+green p2b stored H == getPerspectiveTransform(stored points): True
+green p3 stored H == getPerspectiveTransform(stored points): True
+green p4 stored H == getPerspectiveTransform(stored points): True
+green p5 stored H == getPerspectiveTransform(stored points): True
+green p6 stored H == getPerspectiveTransform(stored points): True
+green p7 stored H == getPerspectiveTransform(stored points): True
+green p8 stored H == getPerspectiveTransform(stored points): True
+green p9 stored H == getPerspectiveTransform(stored points): True
+
+[green] stored homography_mat: projective w<0 for 98 of 242 hold centres
+  per-hold spread across 11 videos (world units): median X 50.1, median Y 410.3, max X 108346.4, max Y 408355.0
+  per-video median distance of hold centres to cross-video median: {'p1': 418.8, 'p10': 4.5, 'p2a': 418.9, 'p2b': 2.0, 'p3': 1.7, 'p4': 4.0, 'p5': 1.7, 'p6': 5.5, 'p7': 2.4, 'p8': 1.8, 'p9': 1.7}
+  world X range -63650..44696, Y range -240256..168099
+
+[green] top-points-swapped recompute: projective w<0 for 11 of 242 hold centres
+  per-hold spread across 11 videos (world units): median X 46.7, median Y 407.4, max X 15997.6, max Y 60886.0
+  per-video median distance of hold centres to cross-video median: {'p1': 421.2, 'p10': 0.8, 'p2a': 0.8, 'p2b': 0.4, 'p3': 0.4, 'p4': 0.9, 'p5': 0.7, 'p6': 1.2, 'p7': 0.9, 'p8': 0.7, 'p9': 0.7}
+  world X range -15997..377, Y range -60631..6753
+orange p1 stored H == getPerspectiveTransform(stored points): True
+orange p10 stored H == getPerspectiveTransform(stored points): True
+orange p2a stored H == getPerspectiveTransform(stored points): True
+orange p2b stored H == getPerspectiveTransform(stored points): True
+orange p3 stored H == getPerspectiveTransform(stored points): True
+orange p4 stored H == getPerspectiveTransform(stored points): True
+orange p5 stored H == getPerspectiveTransform(stored points): True
+orange p6 stored H == getPerspectiveTransform(stored points): True
+orange p7 stored H == getPerspectiveTransform(stored points): True
+orange p8 stored H == getPerspectiveTransform(stored points): True
+orange p9 stored H == getPerspectiveTransform(stored points): True
+
+[orange] stored homography_mat: projective w<0 for 187 of 341 hold centres
+  per-hold spread across 11 videos (world units): median X 4.5, median Y 14.0, max X 525.5, max Y 4786.3
+  per-video median distance of hold centres to cross-video median: {'p1': 2.2, 'p10': 4.8, 'p2a': 7.2, 'p2b': 1.4, 'p3': 2.2, 'p4': 4.1, 'p5': 1.0, 'p6': 6.8, 'p7': 2.4, 'p8': 6.9, 'p9': 0.9}
+  world X range -811..1469, Y range -4516..13918
+
+[orange] top-points-swapped recompute: projective w<0 for 0 of 341 hold centres
+  per-hold spread across 11 videos (world units): median X 1.3, median Y 2.9, max X 8.1, max Y 4.9
+  per-video median distance of hold centres to cross-video median: {'p1': 0.5, 'p10': 1.0, 'p2a': 1.4, 'p2b': 0.3, 'p3': 0.5, 'p4': 0.8, 'p5': 0.4, 'p6': 1.3, 'p7': 0.9, 'p8': 1.2, 'p9': 0.3}
+  world X range 0..85, Y range -3..507
+
+350-point file conventions:
+  world->img (px)            LSQ    mean  : 4-corner 2.83  all-350 2.22
+  world->img (px)            LSQ    rms   : 4-corner 3.21  all-350 2.45
+  world->img (px)            LSQ    median: 4-corner 2.65  all-350 2.14
+  world->img (px)            RANSAC mean  : 4-corner 2.83  all-350 2.71
+  world->img (px)            RANSAC rms   : 4-corner 3.21  all-350 3.13
+  world->img (px)            RANSAC median: 4-corner 2.65  all-350 2.37
+  world->img (px)            LMEDS  mean  : 4-corner 2.83  all-350 2.22
+  world->img (px)            LMEDS  rms   : 4-corner 3.21  all-350 2.45
+  world->img (px)            LMEDS  median: 4-corner 2.65  all-350 2.14
+  img->world (world units)   LSQ    mean  : 4-corner 1.51  all-350 1.20
+  img->world (world units)   LSQ    rms   : 4-corner 1.69  all-350 1.32
+  img->world (world units)   LSQ    median: 4-corner 1.45  all-350 1.20
+  img->world (world units)   RANSAC mean  : 4-corner 1.51  all-350 1.23
+  img->world (world units)   RANSAC rms   : 4-corner 1.69  all-350 1.37
+  img->world (world units)   RANSAC median: 4-corner 1.45  all-350 1.19
+  img->world (world units)   LMEDS  mean  : 4-corner 1.51  all-350 1.20
+  img->world (world units)   LMEDS  rms   : 4-corner 1.69  all-350 1.32
+  img->world (world units)   LMEDS  median: 4-corner 1.45  all-350 1.20

@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0.0",
+  "video": {
+    "video_id": "example_synthetic_20153_a1",
+    "file_name": "example_synthetic_20153_a1.mp4",
+    "fps": 60,
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 14.0,
+    "recorded_at": "2026-11-20T18:30:00+01:00",
+    "camera": {
+      "view": "front",
+      "distance_m": 4.0,
+      "height_m": 1.5,
+      "tripod": true,
+      "device": "phone"
+    }
+  },
+  "board": {
+    "board_id": "moonboard2016",
+    "board_map_version": "1.0.0",
+    "angle_deg": 40,
+    "homography": {
+      "image_to_wall_cm": [
+        [
+          0.25345622,
+          0.01382488,
+          -123.31797235
+        ],
+        [
+          -0.0,
+          -0.39516129,
+          406.31336406
+        ],
+        [
+          0.0,
+          0.00011521,
+          1.0
+        ]
+      ],
+      "method": "four_corner",
+      "reference_points": [
+        {
+          "px": 520.0,
+          "py": 1000.0,
+          "hold_id": "A1"
+        },
+        {
+          "px": 1400.0,
+          "py": 1000.0,
+          "hold_id": "K1"
+        },
+        {
+          "px": 560.0,
+          "py": 120.0,
+          "hold_id": "A18"
+        },
+        {
+          "px": 1360.0,
+          "py": 120.0,
+          "hold_id": "K18"
+        }
+      ]
+    }
+  },
+  "climber": {
+    "climber_id": "climber-01",
+    "height_cm": 178
+  },
+  "problem": {
+    "problem_id": "20153",
+    "name": "an-easy-problem",
+    "grade_font": "6B+",
+    "start": [
+      "F5"
+    ],
+    "middle": [
+      "E8",
+      "H10",
+      "G13",
+      "E15"
+    ],
+    "top": [
+      "G18"
+    ]
+  },
+  "source": {
+    "kind": "manual",
+    "annotator": "annotator-01",
+    "tool": "spreadsheet template",
+    "created_at": "2026-11-20T20:00:00+01:00"
+  },
+  "events": [
+    {
+      "t_start": 0.9,
+      "t_end": 4.0,
+      "frame_start": 54,
+      "frame_end": 240,
+      "limb": "left_foot",
+      "hold_id": null,
+      "event_type": "contact",
+      "notes": "kickboard",
+      "event_id": 0
+    },
+    {
+      "t_start": 1.0,
+      "t_end": 4.8,
+      "frame_start": 60,
+      "frame_end": 288,
+      "limb": "right_foot",
+      "hold_id": null,
+      "event_type": "contact",
+      "notes": "kickboard",
+      "event_id": 1
+    },
+    {
+      "t_start": 1.2,
+      "t_end": 3.4,
+      "frame_start": 72,
+      "frame_end": 204,
+      "limb": "left_hand",
+      "hold_id": "F5",
+      "event_type": "contact",
+      "event_id": 2
+    },
+    {
+      "t_start": 1.25,
+      "t_end": 4.4,
+      "frame_start": 75,
+      "frame_end": 264,
+      "limb": "right_hand",
+      "hold_id": "F5",
+      "event_type": "contact",
+      "notes": "both hands share the single start hold",
+      "event_id": 3
+    },
+    {
+      "t_start": 3.55,
+      "t_end": 8.0,
+      "frame_start": 213,
+      "frame_end": 480,
+      "limb": "left_hand",
+      "hold_id": "E8",
+      "event_type": "contact",
+      "event_id": 4
+    },
+    {
+      "t_start": 4.6,
+      "t_end": 6.2,
+      "frame_start": 276,
+      "frame_end": 372,
+      "limb": "right_hand",
+      "hold_id": "H10",
+      "event_type": "contact",
+      "event_id": 5
+    },
+    {
+      "t_start": 6.45,
+      "t_end": 9.1,
+      "frame_start": 387,
+      "frame_end": 546,
+      "limb": "right_hand",
+      "hold_id": "H10",
+      "event_type": "contact",
+      "notes": "regrip: same hand back on H10 after 0.25 s",
+      "event_id": 6
+    },
+    {
+      "t_start": 8.1,
+      "t_end": 10.3,
+      "frame_start": 486,
+      "frame_end": 618,
+      "limb": "left_hand",
+      "hold_id": "G13",
+      "event_type": "contact",
+      "event_id": 7
+    },
+    {
+      "t_start": 9.3,
+      "t_end": 11.1,
+      "frame_start": 558,
+      "frame_end": 666,
+      "limb": "right_hand",
+      "hold_id": "E15",
+      "event_type": "contact",
+      "event_id": 8
+    },
+    {
+      "t_start": 10.4,
+      "t_end": 13.2,
+      "frame_start": 624,
+      "frame_end": 792,
+      "limb": "left_hand",
+      "hold_id": "G18",
+      "event_type": "contact",
+      "event_id": 9
+    },
+    {
+      "t_start": 11.2,
+      "t_end": 13.2,
+      "frame_start": 672,
+      "frame_end": 792,
+      "limb": "body",
+      "hold_id": "G18",
+      "event_type": "top",
+      "notes": "both hands on the top hold, controlled",
+      "event_id": 10
+    },
+    {
+      "t_start": 11.2,
+      "t_end": 13.2,
+      "frame_start": 672,
+      "frame_end": 792,
+      "limb": "right_hand",
+      "hold_id": "G18",
+      "event_type": "contact",
+      "notes": "match on the top hold",
+      "event_id": 11
+    }
+  ],
+  "stats": {
+    "hand_sequence": [
+      {
+        "order": 1,
+        "limb": "left_hand",
+        "hold_id": "F5",
+        "t_start": 1.2,
+        "t_end": 3.4,
+        "on_route": true
+      },
+      {
+        "order": 2,
+        "limb": "right_hand",
+        "hold_id": "F5",
+        "t_start": 1.25,
+        "t_end": 4.4,
+        "on_route": true
+      },
+      {
+        "order": 3,
+        "limb": "left_hand",
+        "hold_id": "E8",
+        "t_start": 3.55,
+        "t_end": 8.0,
+        "on_route": true
+      },
+      {
+        "order": 4,
+        "limb": "right_hand",
+        "hold_id": "H10",
+        "t_start": 4.6,
+        "t_end": 9.1,
+        "on_route": true
+      },
+      {
+        "order": 5,
+        "limb": "left_hand",
+        "hold_id": "G13",
+        "t_start": 8.1,
+        "t_end": 10.3,
+        "on_route": true
+      },
+      {
+        "order": 6,
+        "limb": "right_hand",
+        "hold_id": "E15",
+        "t_start": 9.3,
+        "t_end": 11.1,
+        "on_route": true
+      },
+      {
+        "order": 7,
+        "limb": "left_hand",
+        "hold_id": "G18",
+        "t_start": 10.4,
+        "t_end": 13.2,
+        "on_route": true
+      },
+      {
+        "order": 8,
+        "limb": "right_hand",
+        "hold_id": "G18",
+        "t_start": 11.2,
+        "t_end": 13.2,
+        "on_route": true
+      }
+    ],
+    "n_hand_moves": 6,
+    "pauses": {
+      "min_pause_s": 2.0,
+      "count": 2,
+      "longest_s": 3.5,
+      "longest_t_start": 4.6,
+      "total_s": 5.8
+    },
+    "errors": {
+      "regrips": 1,
+      "off_route_touches": 0,
+      "falls": 0,
+      "total": 1
+    },
+    "ascent": {
+      "t_first_contact": 0.9,
+      "t_last_contact": 13.2,
+      "duration_s": 10.3,
+      "topped": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+import sqlite3, sys
+for f in sys.argv[1:]:
+    con = sqlite3.connect('file:%s?mode=ro' % f, uri=True)
+    q = lambda s: con.execute(s).fetchall()
+    print('==', f.split('/')[-1])
+    print(' quick_check', q('pragma quick_check')[0])
+    print(' climbs', q('select count(*), sum(is_listed=1), sum(is_hidden=1) from board_climbs'))
+    print(' climb angle', q('select angle, count(*) from board_climbs group by angle'))
+    print(' created range', q('select min(created_at), max(created_at) from board_climbs'))
+    print(' stats rows by angle', q('select angle, count(*), sum(benchmark_difficulty is not null), sum(quality_average is not null), sum(ascensionist_count>=1), sum(ascensionist_count>=5), sum(ascensionist_count>=20) from board_climb_stats group by angle'))
+    print(' climbs with any stats', q('select count(distinct climb_uuid) from board_climb_stats'))
+    print(' quality range', q('select min(quality_average), max(quality_average), avg(quality_average) from board_climb_stats where quality_average is not null'))
+    print(' difficulty range', q('select min(display_difficulty), max(display_difficulty), min(difficulty_average), max(difficulty_average) from board_climb_stats'))
+    print(' max asc', q('select max(ascensionist_count) from board_climb_stats'))
+    print(' fa_at nonnull', q('select sum(fa_at is not null), min(fa_at), max(fa_at) from board_climb_stats'))
+    con.close()

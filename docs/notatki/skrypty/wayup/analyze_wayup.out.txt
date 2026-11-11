@@ -1,0 +1,127 @@
+participant folders: ['p1', 'p10', 'p2a', 'p2b', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8', 'p9'] 11
+
+== holdUsage files
+('p1', 'green') 59 rows; first start 47 ; max end 4706 (= 188.24 s @25fps) ; CRLF lines 60 ; header ['p1', 'startFrame', 'endFrame', 'framesOccluded']
+('p1', 'orange') 41 rows; first start 0 ; max end 2212 (= 88.48 s @25fps) ; CRLF lines 42 ; header ['p1', 'startFrame', 'endFrame', 'framesOccluded']
+('p10', 'green') 45 rows; first start 0 ; max end 1813 (= 72.52 s @25fps) ; CRLF lines 46 ; header ['p10', 'startFrame', 'endFrame', 'framesOccluded']
+('p10', 'orange') 44 rows; first start 24 ; max end 1491 (= 59.64 s @25fps) ; CRLF lines 45 ; header ['p10', 'startFrame', 'endFrame', 'framesOccluded']
+('p2a', 'green') 41 rows; first start 34 ; max end 1665 (= 66.60 s @25fps) ; CRLF lines 42 ; header ['p2a', 'startFrame', 'endFrame', 'framesOccluded']
+('p2a', 'orange') 40 rows; first start 66 ; max end 1213 (= 48.52 s @25fps) ; CRLF lines 41 ; header ['p2a', 'startFrame', 'endFrame', 'framesOccluded']
+('p2b', 'green') 41 rows; first start 24 ; max end 1419 (= 56.76 s @25fps) ; CRLF lines 42 ; header ['p2b', 'startFrame', 'endFrame', 'framesOccluded']
+('p2b', 'orange') 40 rows; first start 96 ; max end 1167 (= 46.68 s @25fps) ; CRLF lines 41 ; header ['p2b', 'startFrame', 'endFrame', 'framesOccluded']
+('p3', 'green') 40 rows; first start 0 ; max end 1280 (= 51.20 s @25fps) ; CRLF lines 41 ; header ['p3', 'startFrame', 'endFrame', 'framesOccluded']
+('p3', 'orange') 36 rows; first start 84 ; max end 966 (= 38.64 s @25fps) ; CRLF lines 37 ; header ['p3', 'startFrame', 'endFrame', 'framesOccluded']
+('p4', 'green') 46 rows; first start 27 ; max end 2320 (= 92.80 s @25fps) ; CRLF lines 48 ; header ['p4', 'startFrame', 'endFrame', 'framesOccluded']
+('p4', 'orange') 41 rows; first start 9 ; max end 1249 (= 49.96 s @25fps) ; CRLF lines 42 ; header ['p4', 'startFrame', 'endFrame', 'framesOccluded']
+('p5', 'green') 37 rows; first start 0 ; max end 2323 (= 92.92 s @25fps) ; CRLF lines 38 ; header ['p5', 'startFrame', 'endFrame', 'framesOccluded']
+('p5', 'orange') 40 rows; first start 0 ; max end 1476 (= 59.04 s @25fps) ; CRLF lines 41 ; header ['p5', 'startFrame', 'endFrame', 'framesOccluded']
+('p6', 'green') 44 rows; first start 29 ; max end 2340 (= 93.60 s @25fps) ; CRLF lines 45 ; header ['p6', 'startFrame', 'endFrame', 'framesOccluded']
+('p6', 'orange') 43 rows; first start 0 ; max end 1852 (= 74.08 s @25fps) ; CRLF lines 44 ; header ['p6', 'startFrame', 'endFrame', 'framesOccluded']
+('p7', 'green') 49 rows; first start 0 ; max end 2007 (= 80.28 s @25fps) ; CRLF lines 50 ; header ['p7', 'startFrame', 'endFrame', 'framesOccluded']
+('p7', 'orange') 40 rows; first start 0 ; max end 1432 (= 57.28 s @25fps) ; CRLF lines 41 ; header ['p7', 'startFrame', 'endFrame', 'framesOccluded']
+('p8', 'green') 45 rows; first start 0 ; max end 1936 (= 77.44 s @25fps) ; CRLF lines 46 ; header ['p8', 'startFrame', 'endFrame', 'framesOccluded']
+('p8', 'orange') 32 rows; first start 0 ; max end 984 (= 39.36 s @25fps) ; CRLF lines 33 ; header ['p8', 'startFrame', 'endFrame', 'framesOccluded']
+('p9', 'green') 48 rows; first start 9 ; max end 1481 (= 59.24 s @25fps) ; CRLF lines 49 ; header ['p9', 'startFrame', 'endFrame', 'framesOccluded']
+('p9', 'orange') 47 rows; first start 14 ; max end 1331 (= 53.24 s @25fps) ; CRLF lines 48 ; header ['p9', 'startFrame', 'endFrame', 'framesOccluded']
+
+== quirks {'no_space_between_limb_and_hold': 3, 'non_numeric_hold:w': 31, 'bad_limb_hold': 1}
+  no_space_between_limb_and_hold [('p1', 'green', 3, 'lh2'), ('p4', 'orange', 5, 'lh4'), ('p4', 'orange', 6, 'lh6')] 
+  non_numeric_hold:w [('p10', 'green', 8, ['lf w', '226', '255', '']), ('p10', 'green', 16, ['rf w', '533', '580', '']), ('p10', 'green', 42, ['rf w', '1694', '1718', '']), ('p10', 'orange', 23, ['lf w', '620', '653', '']), ('p2a', 'green', 15, ['rf w', '388', '451', '394-403']), ('p2b', 'green', 14, ['rf w', '358', '414', ''])] ...
+  bad_limb_hold [('p4', 'green', 27, 'lf (wrong hold)')] 
+rows whose start < previous row start (file order not strictly sorted): 5
+
+== stats recomputed from CSVs (pairs = (end-start), (end-start+1) conventions)
+green {'total': 495, 'hands': 260, 'feet': 235, 'dur_total': (np.float64(6.17), np.float64(6.21)), 'dur_hands': (np.float64(6.33), np.float64(6.37)), 'dur_feet': (np.float64(6.0), np.float64(6.04)), 'occ_total': (np.float64(26.29), np.float64(26.66)), 'occ_hands': (np.float64(46.99), np.float64(47.58)), 'occ_feet': (np.float64(3.38), np.float64(3.52))}
+orange {'total': 444, 'hands': 221, 'feet': 223, 'dur_total': (np.float64(4.28), np.float64(4.32)), 'dur_hands': (np.float64(4.65), np.float64(4.69)), 'dur_feet': (np.float64(3.9), np.float64(3.94)), 'occ_total': (np.float64(27.81), np.float64(28.19)), 'occ_hands': (np.float64(54.91), np.float64(55.62)), 'occ_feet': (np.float64(0.94), np.float64(0.99))}
+all {'total': 939, 'hands': 481, 'feet': 458, 'dur_total': (np.float64(5.28), np.float64(5.32)), 'dur_hands': (np.float64(5.56), np.float64(5.6)), 'dur_feet': (np.float64(4.98), np.float64(5.02)), 'occ_total': (np.float64(27.01), np.float64(27.38)), 'occ_hands': (np.float64(50.63), np.float64(51.28)), 'occ_feet': (np.float64(2.19), np.float64(2.29))}
+limb counts {'rh': 234, 'lh': 247, 'rf': 236, 'lf': 222}
+wall ('w') usages: 31 Counter({'rf': 19, 'lf': 8, 'lh': 3, 'rh': 1})
+hold-0 usages: Counter({'lf': 19, 'rf': 16})
+green: sum maxend/25 = 931.60 s, mean 84.69, min 51.20, max 188.24, sd(pop) 35.72, sd(sample) 37.46
+orange: sum maxend/25 = 614.92 s, mean 55.90, min 38.64, max 88.48, sd(pop) 14.05, sd(sample) 14.73
+same-limb overlapping intervals: 1 [('p1', 'green', 'lh', '19', 3356, 3612, '20', 3534, 3876)]
+
+== routeAnnotation
+p1 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p1 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p10 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p10 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p2a green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p2a orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p2b green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p2b orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p3 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p3 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p4 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p4 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p5 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 16 ids in range True
+p5 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p6 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p6 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p7 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p7 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p8 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p8 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+p9 green holds 22 footholds 9 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 22} max used id 21 ids in range True
+p9 orange holds 31 footholds 14 keys {('bottomRightCorner', 'isFoothold', 'topLeftCorner'): 31} max used id 30 ids in range True
+green isFoothold vectors identical across participants: True
+green bbox width px: min 12 median 23 max 279; height px: min 7 median 20 max 45
+green bbox coordinate range x: 227..578, y: 2..1082
+green per-hold centre spread across videos (max over holds of max-min) x 97 px, y 122 px
+orange isFoothold vectors identical across participants: True
+orange bbox width px: min 8 median 16 max 239; height px: min 7 median 17 max 28
+orange bbox coordinate range x: 174..545, y: 17..1087
+orange per-hold centre spread across videos (max over holds of max-min) x 146 px, y 106 px
+
+== bolt_holes / homography
+p1 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=True | w-sign at points [1, 1, 1, 1]
+    img [[202.0, 1029.0], [543.0, 1025.0], [258.0, 77.0], [477.0, 91.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p1 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[238.0, 1008.0], [595.0, 1003.0], [500.0, 23.0], [269.0, 23.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p10 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[223.0, 1029.0], [563.0, 1026.0], [497.0, 106.0], [281.0, 86.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p10 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[305.0, 1019.0], [653.0, 1023.0], [548.0, 66.0], [328.0, 71.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p2a green: keys=['img_coords', 'world_coords'] n_img=350 n_world=350
+p2a orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[264.0, 969.0], [571.0, 960.0], [487.0, 73.0], [276.0, 69.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p2b green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[262.0, 983.0], [576.0, 978.0], [493.0, 104.0], [286.0, 101.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p2b orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[220.0, 1030.0], [565.0, 1007.0], [458.0, 67.0], [235.0, 58.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p3 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[190.0, 1033.0], [545.0, 1036.0], [482.0, 92.0], [263.0, 85.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p3 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[152.0, 1012.0], [500.0, 1014.0], [468.0, 73.0], [246.0, 43.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p4 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[236.0, 1015.0], [598.0, 1013.0], [513.0, 24.0], [279.0, 19.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p4 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[191.0, 1025.0], [542.0, 1023.0], [486.0, 74.0], [263.0, 52.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p5 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[265.0, 1030.0], [601.0, 1029.0], [508.0, 118.0], [296.0, 115.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p5 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[220.0, 1061.0], [574.0, 1060.0], [497.0, 125.0], [284.0, 113.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p6 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[257.0, 1068.0], [610.0, 1065.0], [506.0, 144.0], [300.0, 138.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p6 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[241.0, 1013.0], [580.0, 1010.0], [506.0, 78.0], [286.0, 65.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p7 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[275.0, 1053.0], [641.0, 1061.0], [549.0, 96.0], [330.0, 87.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p7 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[218.0, 1071.0], [583.0, 1068.0], [499.0, 116.0], [285.0, 96.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p8 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[205.0, 1031.0], [550.0, 1022.0], [486.0, 94.0], [271.0, 61.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p8 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[262.0, 1047.0], [613.0, 1044.0], [526.0, 106.0], [309.0, 86.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p9 green: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[274.0, 1021.0], [612.0, 1021.0], [529.0, 90.0], [310.0, 78.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+p9 orange: keys=['img_coords', 'world_coords', 'homography_mat'] n_img=4 n_world=4 | H maps img->world, max reproj err 0.000 world units | img quad (world-order) convex=False | w-sign at points [-1, -1, 1, 1]
+    img [[272.0, 1029.0], [607.0, 1037.0], [530.0, 111.0], [317.0, 111.0]] world [[0.0, 0.0, 0.0], [135.0, 0.0, 0.0], [0.0, 510.0, 0.0], [135.0, 510.0, 0.0]]
+
+ /srv/root/cv-scratch/research/wayup-sample/p2a/green_bolt_holes.json grid: unique X [0.0, 15.0, 30.0, 45.0, 60.0, 75.0, 90.0, 105.0, 120.0, 135.0] 
+ unique Y count 35 Y min/max 0.0 510.0 Y diffs [15.0] Z unique [0.0]
+ mean reprojection error world->img px: 4-corner 2.83, all-350-point (LSQ) 2.22
+ corners img: [[310.0, 964.0], [622.0, 963.0], [314.0, 64.0], [531.0, 56.0]]
+
+== participant_form_data.csv: n rows (excl header) 10 columns: ['Participant ID', 'Age', 'height (in cm)', 'gender', 'For how long have you been climbing?', 'How often do you climb?', 'Do you prefer rope climbing or bouldering?', 'Do you mostly climb in the gym or outdoors?', 'Is there anything else you would like to tell us?', 'notes']
+first column values: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']

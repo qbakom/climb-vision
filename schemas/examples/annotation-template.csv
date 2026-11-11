@@ -1,0 +1,13 @@
+t_start,t_end,limb,hold_id,event_type,notes
+0.9,4.0,left_foot,,contact,kickboard
+1.0,4.8,right_foot,,contact,kickboard
+1.2,3.4,left_hand,F5,contact,
+1.25,4.4,right_hand,F5,contact,both hands share the single start hold
+3.55,8.0,left_hand,E8,contact,
+4.6,6.2,right_hand,H10,contact,
+6.45,9.1,right_hand,H10,contact,regrip: same hand back on H10 after 0.25 s
+8.1,10.3,left_hand,G13,contact,
+9.3,11.1,right_hand,E15,contact,
+10.4,13.2,left_hand,G18,contact,
+11.2,13.2,right_hand,G18,contact,match on the top hold
+11.2,13.2,body,G18,top,"both hands on the top hold, controlled"

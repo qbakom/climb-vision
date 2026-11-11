@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/qbakom/climb-vision/blob/main/schemas/video-analysis.schema.json",
+  "title": "ClimbVision: analysis of one climbing video",
+  "description": "One file per video (one attempt). The same format is produced by manual annotation and by the model, so both can be compared by `climbvision-video compare`. Times are seconds from the first frame of the video file; frame numbers are 0-based.",
+  "type": "object",
+  "required": ["schema_version", "video", "board", "source", "events", "stats"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "video": {
+      "type": "object",
+      "required": ["video_id", "fps", "width", "height", "duration_s"],
+      "additionalProperties": false,
+      "properties": {
+        "video_id": {"type": "string", "minLength": 1, "description": "Stable ID with a pseudonym, never a real name, e.g. 2026-11-20_climber01_19220_a1"},
+        "file_name": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "fps": {"type": "number", "exclusiveMinimum": 0},
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1},
+        "duration_s": {"type": "number", "minimum": 0},
+        "recorded_at": {"type": "string", "format": "date-time"},
+        "camera": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "view": {"enum": ["front", "front_left", "front_right", "side_left", "side_right"]},
+            "distance_m": {"type": "number", "exclusiveMinimum": 0},
+            "height_m": {"type": "number", "minimum": 0},
+            "tripod": {"type": "boolean"},
+            "device": {"type": "string"}
+          }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["board_id", "board_map_version"],
+      "additionalProperties": false,
+      "properties": {
+        "board_id": {"const": "moonboard2016", "description": "Must match board/moonboard2016.json"},
+        "board_map_version": {"type": "string", "description": "map_version field of the board map used"},
+        "angle_deg": {"type": "number"},
+        "homography": {
+          "type": "object",
+          "description": "Image pixels -> wall plane in cm (coordinates of board/moonboard2016.json).",
+          "required": ["image_to_wall_cm", "method"],
+          "additionalProperties": false,
+          "properties": {
+            "image_to_wall_cm": {
+              "type": "array", "minItems": 3, "maxItems": 3,
+              "items": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}
+            },
+            "method": {"enum": ["four_corner", "hold_points"]},
+            "reference_points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["px", "py", "hold_id"],
+                "additionalProperties": false,
+                "properties": {
+                  "px": {"type": "number"}, "py": {"type": "number"},
+                  "hold_id": {"$ref": "#/$defs/hold_id"}
+                }
+              }
+            },
+            "reprojection_error_cm": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    },
+    "climber": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Pseudonymous; never a real name in shared files.",
+      "properties": {
+        "climber_id": {"type": "string"},
+        "height_cm": {"type": "number", "exclusiveMinimum": 0},
+        "ape_index_cm": {"type": "number"}
+      }
+    },
+    "problem": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "problem_id": {"type": "string", "description": "MoonBoard problem ID if known"},
+        "name": {"type": "string"},
+        "grade_font": {"type": "string"},
+        "start": {"type": "array", "items": {"$ref": "#/$defs/hold_id"}, "minItems": 1, "maxItems": 2},
+        "middle": {"type": "array", "items": {"$ref": "#/$defs/hold_id"}},
+        "top": {"type": "array", "items": {"$ref": "#/$defs/hold_id"}, "minItems": 1, "maxItems": 2}
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["kind"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["manual", "model"]},
+        "annotator": {"type": "string", "description": "pseudonym of the person (manual)"},
+        "tool": {"type": "string", "description": "e.g. 'CVAT 2.x', 'Label Studio 1.x', 'spreadsheet template'"},
+        "model": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "name": {"type": "string"}, "version": {"type": "string"},
+            "pose_model": {"type": "string", "description": "e.g. 'MediaPipe Pose Landmarker (33 kp) heavy'"},
+            "params": {"type": "object"}
+          }
+        },
+        "created_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "events": {
+      "type": "array",
+      "description": "Sorted by t_start. Annotate only contact (a limb intentionally holds / stands on a hold), fall and top; stats are computed from these three types. regrip, pause and off_route_touch are reserved for model debugging output and are ignored by compute_stats.",
+      "items": {
+        "type": "object",
+        "required": ["t_start", "t_end", "limb", "hold_id", "event_type"],
+        "additionalProperties": false,
+        "properties": {
+          "event_id": {"type": "integer", "minimum": 0},
+          "t_start": {"type": "number", "minimum": 0},
+          "t_end": {"type": "number", "minimum": 0},
+          "frame_start": {"type": "integer", "minimum": 0},
+          "frame_end": {"type": "integer", "minimum": 0},
+          "limb": {"enum": ["left_hand", "right_hand", "left_foot", "right_foot", "body"]},
+          "hold_id": {"oneOf": [{"$ref": "#/$defs/hold_id"}, {"type": "null"}]},
+          "event_type": {"enum": ["contact", "regrip", "pause", "fall", "off_route_touch", "top"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "occluded_frames": {
+            "type": "array",
+            "description": "Frame ranges [start, end] where the limb on the hold is more than 50% covered (as in The Way Up, arXiv:2505.12854).",
+            "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "description": "Computed from events by climbvision.video.aspects.compute_stats (never typed by hand).",
+      "required": ["hand_sequence", "n_hand_moves", "pauses", "errors", "ascent"],
+      "additionalProperties": false,
+      "properties": {
+        "hand_sequence": {
+          "type": "array",
+          "description": "Aspect 1: holds touched by hands in order of first contact of each hand-hold visit.",
+          "items": {
+            "type": "object",
+            "required": ["order", "limb", "hold_id", "t_start", "t_end"],
+            "additionalProperties": false,
+            "properties": {
+              "order": {"type": "integer", "minimum": 1},
+              "limb": {"enum": ["left_hand", "right_hand"]},
+              "hold_id": {"$ref": "#/$defs/hold_id"},
+              "t_start": {"type": "number"}, "t_end": {"type": "number"},
+              "on_route": {"type": ["boolean", "null"]}
+            }
+          }
+        },
+        "n_hand_moves": {"type": "integer", "minimum": 0},
+        "pauses": {
+          "type": "object",
+          "description": "Aspect 2: gaps between the starts of consecutive hand visits (a new hold taken by either hand) lasting at least min_pause_s.",
+          "required": ["min_pause_s", "count", "longest_s", "total_s"],
+          "additionalProperties": false,
+          "properties": {
+            "min_pause_s": {"type": "number", "exclusiveMinimum": 0},
+            "count": {"type": "integer", "minimum": 0},
+            "longest_s": {"type": "number", "minimum": 0},
+            "longest_t_start": {"type": ["number", "null"]},
+            "total_s": {"type": "number", "minimum": 0}
+          }
+        },
+        "errors": {
+          "type": "object",
+          "description": "Aspect 3: regrips, touches of holds outside the problem, falls.",
+          "required": ["regrips", "off_route_touches", "falls", "total"],
+          "additionalProperties": false,
+          "properties": {
+            "regrips": {"type": "integer", "minimum": 0},
+            "off_route_touches": {"type": ["integer", "null"], "minimum": 0},
+            "falls": {"type": "integer", "minimum": 0},
+            "total": {"type": "integer", "minimum": 0}
+          }
+        },
+        "ascent": {
+          "type": "object",
+          "required": ["t_first_contact", "t_last_contact", "duration_s", "topped"],
+          "additionalProperties": false,
+          "properties": {
+            "t_first_contact": {"type": ["number", "null"]},
+            "t_last_contact": {"type": ["number", "null"]},
+            "duration_s": {"type": ["number", "null"]},
+            "topped": {"type": ["boolean", "null"]}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hold_id": {"type": "string", "pattern": "^[A-K](1[0-8]|[1-9])$", "description": "MoonBoard grid position, see board/moonboard2016.json"}
+  }
+}

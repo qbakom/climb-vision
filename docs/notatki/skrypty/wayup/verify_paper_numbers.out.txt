@@ -1,0 +1,12 @@
+ALL rows incl. malformed hold field: 940
+convention: duration=(end-start)/25 s; occlusion%=(sum(b-a))/(end-start)
+  route=green  limb=all n= 496 mean_dur=6.1606 s mean_occ=26.2361 %
+  route=green  limb=h   n= 260 mean_dur=6.3285 s mean_occ=46.9940 %
+  route=green  limb=f   n= 236 mean_dur=5.9758 s mean_occ=3.3672 %
+  route=orange limb=all n= 444 mean_dur=4.2779 s mean_occ=27.8053 %
+  route=orange limb=h   n= 221 mean_dur=4.6548 s mean_occ=54.9123 %
+  route=orange limb=f   n= 223 mean_dur=3.9044 s mean_occ=0.9414 %
+  route=all    limb=all n= 940 mean_dur=5.2714 s mean_occ=26.9773 %
+  route=all    limb=h   n= 481 mean_dur=5.5595 s mean_occ=50.6321 %
+  route=all    limb=f   n= 459 mean_dur=4.9694 s mean_occ=2.1887 %
+max |A - 1/(1/S+1/P-1)| over all 36 cells of Tables 5+6: 0.08 pp

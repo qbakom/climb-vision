@@ -15,3 +15,6 @@ data/cache/
 # Local scratch
 *.log
 .DS_Store
+
+# Smoke runs (climbvision-pipeline --fast)
+results/smoke/

@@ -1,0 +1,21 @@
+columns: ['Participant ID', 'Age', 'height (in cm)', 'gender', 'For how long have you been climbing?', 'How often do you climb?', 'Do you prefer rope climbing or bouldering?', 'Do you mostly climb in the gym or outdoors?', 'Is there anything else you would like to tell us?', 'notes']
+n rows: 10
+height cm: min 156.0 max 183.0 mean 173.5
+Age: {'18-24 years': 4, '25-34 years': 2, '45-54 years': 2, '35-44 years': 2}
+gender: {'female': 5, 'male': 5}
+For how long have you been climbing?: {'1-2 years': 5, 'more than 10 years': 2, 'less than 1 year': 1, '5-10 years': 2}
+How often do you climb?: {'multiple times a month': 3, 'multiple times a week': 5, 'once a week': 1, 'less than once a year': 1}
+Do you prefer rope climbing or bouldering?: {'bouldering': 7, 'both': 3}
+Do you mostly climb in the gym or outdoors?: {'gym': 10}
+Participant ID values: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+notes column (recording notes):
+   1 | on sight
+   2 | knew routes; was recorded climbing both routes twice (once with black clothes)
+   3 | on sight
+   4 | flash (saw others climbing the routes)
+   5 | flash (saw others climbing the routes); people walking through in front - orange route: frames 1295-1351, green route: frames 1820-1910
+   6 | knew routes
+   7 | flash (saw others climbing the routes)
+   8 | flash (saw others climbing the routes); video recording starts late for orange route
+   9 | on sight
+   10 | knew routes
