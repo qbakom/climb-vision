@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 
-from climbvision.config import PROCESSED_DIR, RESULTS_DIR
+from climbvision.config import PROCESSED_DIR, RESULTS_DIR, SPLIT_DIR
 
 
 def _read(rel: str):
@@ -19,7 +19,7 @@ def _slim(metrics: dict) -> dict:
 
 def write_report() -> dict:
     prep = PROCESSED_DIR / "prepare_stats.json"
-    split = _read("split/split_manifest.json")
+    split = json.loads((SPLIT_DIR / "split_manifest.json").read_text(encoding="utf-8"))
     thr = _read("threshold/threshold_metrics.json")
     lad = _read("ladder/val_metrics.json")
     hyp = _read("hypothesis/hypothesis.json")

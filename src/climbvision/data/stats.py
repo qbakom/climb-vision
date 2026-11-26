@@ -16,9 +16,7 @@ THRESHOLDS = [0, 1, 2, 3, 5, 10, 20, 50, 100]
 def compute() -> dict:
     prep = json.loads((PROCESSED_DIR / "prepare_stats.json").read_text())
     manifest = json.loads((RAW_DIR / "download_manifest.json").read_text())
-    split = json.loads((SPLIT_DIR / "split_manifest.json").read_text()) \
-        if not (RESULTS_DIR / "split" / "split_manifest.json").exists() \
-        else json.loads((RESULTS_DIR / "split" / "split_manifest.json").read_text())
+    split = json.loads((SPLIT_DIR / "split_manifest.json").read_text())
     df = load_split_table()
     all_valid = pd.read_csv(PROCESSED_DIR / "problems.csv", dtype={"problem_id": str}, keep_default_na=False)
 

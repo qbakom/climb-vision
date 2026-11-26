@@ -91,6 +91,20 @@ def test_attribute_groups_partition_columns():
         attribute_group_columns(names, "colour")
 
 
+def test_split_files_are_read_from_split_dir():
+    """--fast redirects RESULTS_DIR to results/smoke; the frozen split always stays in results/split (SPLIT_DIR)."""
+    import re
+    from pathlib import Path
+
+    import climbvision
+
+    src = Path(climbvision.__file__).parent
+    bad = [f"{f.relative_to(src)}:{i}" for f in sorted(src.rglob("*.py"))
+           for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1)
+           if re.search(r'RESULTS(_DIR)?\s*/\s*"split"|"split/split_manifest', line)]
+    assert bad == []
+
+
 def test_test_ids_checksum():
     text = (SPLIT_DIR / "test_ids.txt").read_bytes()
     expected = (SPLIT_DIR / "test_ids.sha256").read_text().split()[0]

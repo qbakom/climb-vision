@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from climbvision.config import GRADENET_SPLIT_JSON, MODELS_DIR, PROBLEMS_CSV, ROOT
+from climbvision.config import GRADENET_SPLIT_JSON, MODELS_DIR, PROBLEMS_CSV, ROOT, SPLIT_DIR
 from climbvision.experiments.common import (
     FONT_LABELS,
     METRICS_HEADER,
@@ -438,7 +438,7 @@ def stage_final(selection: dict, fast: bool = False) -> dict:
         "created_utc": _now(),
         "git_commit": _git_commit(),
         "selection_sha256": hashlib.sha256(sel_bytes).hexdigest(),
-        "test_ids_sha256": json.loads((RESULTS / "split" / "split_manifest.json").read_text())["sha256"]["test"],
+        "test_ids_sha256": json.loads((SPLIT_DIR / "split_manifest.json").read_text())["sha256"]["test"],
         "n_train_final": int(len(train)),
         "eval_sizes": {k: int(len(v)) for k, v in evals.items()},
         "final_model": selection["final_model"]["name"],
