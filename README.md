@@ -9,7 +9,8 @@ Fundament projektu zespołowego ClimbVision (PW, 2026/27). Repozytorium zawiera:
   i ewaluacji oraz bazowy detektor kontaktu dłoń–chwyt;
 * **D — następne kroki** (`docs/nastepne-kroki.md`).
 
-Dokumenty są po polsku, kod i komentarze po angielsku.
+Dokumenty są po polsku, kod i komentarze po angielsku. Jak przeprowadzić kogoś przez projekt (plan spotkania, demo,
+typowe pytania): [`docs/przewodnik.md`](docs/przewodnik.md).
 
 <!-- RESULTS-START -->
 ## Wyniki
@@ -237,7 +238,8 @@ src/climbvision/             data/ (pobieranie, przygotowanie, podział), featur
 models/                      zapisany najlepszy model + karta modelu
 results/                     metrics.json, summary.md, tabele, macierze pomyłek, split/ (ID testu + sha256)
 schemas/                     video-analysis.schema.json + przykłady
-docs/                        literatura, 3 aspekty, instrukcja anotacji, następne kroki, podsumowanie, mail do twórców
+docs/                        przewodnik, literatura, 3 aspekty, instrukcja anotacji, następne kroki, podsumowanie,
+                             mail do twórców
 tests/                       testy jednostkowe
 ```
 
